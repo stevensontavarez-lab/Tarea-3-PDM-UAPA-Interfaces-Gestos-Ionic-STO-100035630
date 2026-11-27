@@ -1,0 +1,2 @@
+Captura pendiente: ejecuta el gesto de actualización en la pantalla de catálogo.
+Guarda una captura PNG real de la app como captura.png en esta carpeta.

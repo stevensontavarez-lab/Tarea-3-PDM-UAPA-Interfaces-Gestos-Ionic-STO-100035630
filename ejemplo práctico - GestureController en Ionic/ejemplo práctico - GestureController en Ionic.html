@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7ff">
+  <title>Ejemplo práctico: GestureController en Ionic</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/css/ionic.bundle.css">
+  <link rel="stylesheet" href="ejemplo práctico - GestureController en Ionic.css">
+</head>
+<body>
+  <ion-app>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Gestos Táctiles</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <main class="page-content">
+        <header class="page-heading">
+          <p class="eyebrow">EJERCICIOS PRÁCTICOS · 07</p>
+          <h1>Practica los gestos</h1>
+          <p class="intro">Prueba cada interacción táctil en las tarjetas y el botón.</p>
+        </header>
+
+        <section class="gesture-list" aria-label="Ejercicios de gestos táctiles">
+          <div id="swipe-element" class="tarjeta">
+            <h2>Swipe</h2>
+            <p>Desliza esta tarjeta hacia la derecha.</p>
+          </div>
+
+          <ion-button id="tap-button" expand="block">
+            Tocar aquí (Tap)
+          </ion-button>
+
+          <div id="press-element" class="tarjeta">
+            <h2>Long-press</h2>
+            <p>Mantén presionado este elemento.</p>
+          </div>
+
+          <div id="pinch-element" class="tarjeta">
+            <h2>Pinch</h2>
+            <p>Junta o separa dos dedos sobre esta área.</p>
+          </div>
+
+          <div id="rotate-element" class="tarjeta">
+            <h2>Rotate</h2>
+            <p>Gira dos dedos sobre este elemento.</p>
+          </div>
+        </section>
+
+        <ion-text color="success">
+          <p id="gesture-message" class="gesture-message" aria-live="polite"></p>
+        </ion-text>
+      </main>
+    </ion-content>
+  </ion-app>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/dist/ionic/ionic.esm.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+  <script type="module">
+    import { createGesture } from 'https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/dist/ionic/index.esm.js';
+
+    const swipeElement = document.querySelector('#swipe-element');
+    const pressElement = document.querySelector('#press-element');
+    const pinchElement = document.querySelector('#pinch-element');
+    const rotateElement = document.querySelector('#rotate-element');
+    const tapButton = document.querySelector('#tap-button');
+    const message = document.querySelector('#gesture-message');
+
+    if (!(swipeElement instanceof HTMLElement)
+      || !(pressElement instanceof HTMLElement)
+      || !(pinchElement instanceof HTMLElement)
+      || !(rotateElement instanceof HTMLElement)
+      || !(tapButton instanceof HTMLElement)
+      || !(message instanceof HTMLElement)) {
+      throw new Error('No se encontraron todos los elementos necesarios para practicar los gestos.');
+    }
+
+    function mostrarMensaje(texto) {
+      message.textContent = texto;
+    }
+
+    const swipe = createGesture({
+      el: swipeElement,
+      threshold: 15,
+      direction: 'x',
+      gestureName: 'mi-swipe',
+      onMove: (event) => {
+        swipeElement.style.transform = `translateX(${Math.max(0, Math.min(event.deltaX, 150))}px)`;
+      },
+      onEnd: (event) => {
+        if (event.deltaX > 150) {
+          mostrarMensaje('¡Swipe completado!');
+        }
+        swipeElement.style.transform = 'translateX(0px)';
+      }
+    });
+    swipe.enable();
+
+    let pressTimer;
+    const press = createGesture({
+      el: pressElement,
+      threshold: 0,
+      gestureName: 'long-press',
+      onStart: () => {
+        clearTimeout(pressTimer);
+        pressTimer = window.setTimeout(() => {
+          mostrarMensaje('¡Long-press detectado!');
+        }, 800);
+      },
+      onEnd: () => {
+        clearTimeout(pressTimer);
+      }
+    });
+    press.enable();
+
+    function getDistance(first, second) {
+      return Math.hypot(second.x - first.x, second.y - first.y);
+    }
+
+    function setupPinch(element) {
+      const pointers = new Map();
+      let startDistance = 0;
+      let startScale = 1;
+      let currentScale = 1;
+
+      element.addEventListener('pointerdown', (event) => {
+        element.setPointerCapture(event.pointerId);
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+        if (pointers.size === 2) {
+          const [first, second] = Array.from(pointers.values());
+          startDistance = getDistance(first, second);
+          startScale = currentScale;
+        }
+      });
+
+      element.addEventListener('pointermove', (event) => {
+        if (!pointers.has(event.pointerId)) return;
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (pointers.size !== 2 || startDistance === 0) return;
+
+        const [first, second] = Array.from(pointers.values());
+        currentScale = Math.max(1, Math.min(startScale * getDistance(first, second) / startDistance, 5));
+        element.style.transform = `scale(${currentScale})`;
+        mostrarMensaje('¡Pinch detectado!');
+      });
+
+      const releasePointer = (event) => {
+        pointers.delete(event.pointerId);
+        if (pointers.size < 2) startDistance = 0;
+      };
+
+      element.addEventListener('pointerup', releasePointer);
+      element.addEventListener('pointercancel', releasePointer);
+    }
+
+    function setupRotate(element) {
+      const pointers = new Map();
+      let startAngle = 0;
+      let startRotation = 0;
+      let currentRotation = 0;
+
+      function getAngle(first, second) {
+        return Math.atan2(second.y - first.y, second.x - first.x) * 180 / Math.PI;
+      }
+
+      element.addEventListener('pointerdown', (event) => {
+        element.setPointerCapture(event.pointerId);
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+        if (pointers.size === 2) {
+          const [first, second] = Array.from(pointers.values());
+          startAngle = getAngle(first, second);
+          startRotation = currentRotation;
+        }
+      });
+
+      element.addEventListener('pointermove', (event) => {
+        if (!pointers.has(event.pointerId)) return;
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (pointers.size !== 2) return;
+
+        const [first, second] = Array.from(pointers.values());
+        const angle = getAngle(first, second);
+        const angleChange = ((angle - startAngle + 540) % 360) - 180;
+        currentRotation = startRotation + angleChange;
+        element.style.transform = `rotate(${currentRotation}deg)`;
+        mostrarMensaje('¡Rotación detectada!');
+      });
+
+      const releasePointer = (event) => {
+        pointers.delete(event.pointerId);
+      };
+
+      element.addEventListener('pointerup', releasePointer);
+      element.addEventListener('pointercancel', releasePointer);
+    }
+
+    setupPinch(pinchElement);
+    setupRotate(rotateElement);
+    tapButton.addEventListener('click', () => mostrarMensaje('¡Has realizado un TAP!'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.longpress-item {
+  --background: var(--panel);
+  --color: var(--white);
+  --min-height: 84px;
+  touch-action: pan-y;
+}

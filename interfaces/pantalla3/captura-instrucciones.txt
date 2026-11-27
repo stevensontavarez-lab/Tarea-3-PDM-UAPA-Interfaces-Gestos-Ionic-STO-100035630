@@ -1,0 +1,3 @@
+La captura real de esta pantalla no se pudo guardar automáticamente en esta carpeta.
+Abre la aplicación y selecciona "Mi cuenta" en la navegación.
+Guarda la imagen PNG como captura.png en esta carpeta.

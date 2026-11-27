@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7ff">
+  <title>Ejemplo: lista de tareas con opción para actualizar ion-refresher</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/css/ionic.bundle.css">
+  <link rel="stylesheet" href="Ejemplo - lista de tareas con opción para actualizar ion-refresher.css">
+</head>
+<body>
+  <ion-app>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Mis tareas</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      <ion-refresher slot="fixed" id="task-refresher">
+        <ion-refresher-content
+          pulling-icon="chevron-down-circle"
+          pulling-text="Desliza para actualizar"
+          refreshing-spinner="crescent"
+          refreshing-text="Actualizando tareas...">
+        </ion-refresher-content>
+      </ion-refresher>
+
+      <main class="page-content">
+        <header class="page-heading">
+          <p class="eyebrow">EJERCICIOS PRÁCTICOS · 04</p>
+          <h1>Lista de tareas</h1>
+          <p class="intro">Desliza hacia abajo desde la parte superior de la lista para actualizarla.</p>
+        </header>
+
+        <section class="task-panel" aria-label="Mis tareas">
+          <div class="list-heading">
+            <h2>Tareas pendientes</h2>
+            <span class="task-count" id="task-count" aria-live="polite" aria-atomic="true">04</span>
+          </div>
+          <ion-list id="task-list" aria-label="Lista de tareas" aria-live="polite">
+            <ion-item><ion-label>Estudiar Ionic</ion-label></ion-item>
+            <ion-item><ion-label>Realizar ejercicios</ion-label></ion-item>
+            <ion-item><ion-label>Entregar el proyecto</ion-label></ion-item>
+            <ion-item><ion-label>Practicar programación</ion-label></ion-item>
+          </ion-list>
+        </section>
+      </main>
+    </ion-content>
+  </ion-app>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/dist/ionic/ionic.esm.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+  <script type="module">
+    const tareas = [
+      'Estudiar Ionic',
+      'Realizar ejercicios',
+      'Entregar el proyecto',
+      'Practicar programación'
+    ];
+    const taskList = document.querySelector('#task-list');
+    const taskCount = document.querySelector('#task-count');
+    const refresher = document.querySelector('#task-refresher');
+
+    if (!taskList || !taskCount || !refresher) {
+      throw new Error('No se encontraron los elementos necesarios para actualizar las tareas.');
+    }
+
+    refresher.addEventListener('ionRefresh', () => {
+      window.setTimeout(() => {
+        tareas.push('Nueva tarea agregada');
+
+        const item = document.createElement('ion-item');
+        const label = document.createElement('ion-label');
+        label.textContent = 'Nueva tarea agregada';
+        item.append(label);
+        taskList.append(item);
+
+        taskCount.textContent = String(tareas.length).padStart(2, '0');
+        refresher.complete();
+      }, 2000);
+    });
+  </script>
+</body>
+</html>

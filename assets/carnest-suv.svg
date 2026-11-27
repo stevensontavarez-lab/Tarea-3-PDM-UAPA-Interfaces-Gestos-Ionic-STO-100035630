@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="120" y1="30" x2="1050" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18344d"/>
+      <stop offset="1" stop-color="#081522"/>
+    </linearGradient>
+    <linearGradient id="body" x1="210" y1="300" x2="1000" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#90d5d6"/>
+      <stop offset=".45" stop-color="#337f91"/>
+      <stop offset="1" stop-color="#75aeb8"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="390" y1="215" x2="800" y2="365" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b9e8ef" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#2a4b60" stop-opacity=".9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 185 -475 0 600 545)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#49b4c6" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#49b4c6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v720H0z"/>
+  <path fill="url(#glow)" d="M110 350h980v370H110z"/>
+  <path stroke="#bce8ee" stroke-opacity=".1" d="M0 570h1200"/>
+  <path d="M174 452 228 355c17-31 50-52 86-52h134l72-90c25-31 62-49 102-49h191c34 0 66 13 90 37l116 114 91 31c28 10 47 36 47 65v75c0 32-26 58-58 58H232c-41 0-74-33-74-74v-6c0-6 7-11 16-12Z" fill="url(#body)" stroke="#c1eef0" stroke-opacity=".75" stroke-width="5"/>
+  <path d="m370 344 73-105c12-18 33-29 55-29h167v134H370Zm315-134h119c24 0 47 9 64 26l109 108H685V210Z" fill="url(#glass)" stroke="#d4f4f4" stroke-opacity=".5" stroke-width="4"/>
+  <path stroke="#d7f0f2" stroke-opacity=".45" stroke-width="5" d="m669 211-4 239"/>
+  <path d="M193 431h88m668-6 95 25" stroke="#e1f8f6" stroke-width="9" stroke-linecap="round"/>
+  <path d="M188 449h86v43h-69c-16 0-29-13-29-29v-2c0-7 5-12 12-12Z" fill="#ffc47b"/>
+  <path d="M965 444h77c10 0 18 8 18 18v10c0 10-8 18-18 18h-83l6-46Z" fill="#ff6379"/>
+  <path d="M273 482h685" stroke="#d7f4f4" stroke-opacity=".5" stroke-width="4"/>
+  <circle cx="366" cy="512" r="78" fill="#07101c" stroke="#8ebcc3" stroke-width="9"/>
+  <circle cx="366" cy="512" r="46" fill="#2b4857" stroke="#d3edf0" stroke-width="7"/>
+  <circle cx="366" cy="512" r="16" fill="#9bc9ce"/>
+  <circle cx="860" cy="512" r="78" fill="#07101c" stroke="#8ebcc3" stroke-width="9"/>
+  <circle cx="860" cy="512" r="46" fill="#2b4857" stroke="#d3edf0" stroke-width="7"/>
+  <circle cx="860" cy="512" r="16" fill="#9bc9ce"/>
+  <text x="60" y="95" fill="#d9f3f2" fill-opacity=".72" font-family="Arial,sans-serif" font-size="24" letter-spacing="8">CARNEST · RECHARGE SELECTION</text>
+</svg>

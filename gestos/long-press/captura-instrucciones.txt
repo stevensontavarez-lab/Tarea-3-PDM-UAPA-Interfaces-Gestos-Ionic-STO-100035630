@@ -1,0 +1,2 @@
+Captura pendiente: mantén pulsado un vehículo para mostrar el menú de acciones.
+Guarda una captura PNG real de la app como captura.png en esta carpeta.

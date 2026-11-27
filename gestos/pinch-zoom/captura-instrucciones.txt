@@ -1,0 +1,2 @@
+Captura pendiente: muestra la imagen con el zoom aplicado en una pantalla táctil o emulador.
+Guarda una captura PNG real de la app como captura.png en esta carpeta.

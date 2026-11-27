@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7ff">
+  <title>Ejemplo: aplicación con menú de navegación</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/css/ionic.bundle.css">
+  <link rel="stylesheet" href="Ejemplo - aplicación con menú de navegación.css">
+</head>
+<body>
+  <ion-app>
+    <ion-menu id="navigation-menu" menu-id="navigation-menu" content-id="main-content" side="start">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>Mi aplicación</ion-title>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content>
+        <ion-list aria-label="Secciones de la aplicación">
+          <ion-item button detail="false" data-section="Inicio">
+            <ion-icon name="home" slot="start" aria-hidden="true"></ion-icon>
+            <ion-label>Inicio</ion-label>
+          </ion-item>
+          <ion-item button detail="false" data-section="Perfil">
+            <ion-icon name="person" slot="start" aria-hidden="true"></ion-icon>
+            <ion-label>Perfil</ion-label>
+          </ion-item>
+          <ion-item button detail="false" data-section="Tareas">
+            <ion-icon name="clipboard" slot="start" aria-hidden="true"></ion-icon>
+            <ion-label>Tareas</ion-label>
+          </ion-item>
+          <ion-item button detail="false" data-section="Configuración">
+            <ion-icon name="settings" slot="start" aria-hidden="true"></ion-icon>
+            <ion-label>Configuración</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+
+    <div class="ion-page" id="main-content">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-buttons slot="start">
+            <ion-menu-button menu="navigation-menu" aria-label="Abrir menú"></ion-menu-button>
+          </ion-buttons>
+          <ion-title id="section-title">Inicio</ion-title>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <main class="page-content">
+          <p class="eyebrow">EJERCICIOS PRÁCTICOS · 06</p>
+          <h1 id="welcome-title">¡Bienvenido!</h1>
+          <p class="intro" id="section-description">Selecciona una opción del menú lateral.</p>
+        </main>
+      </ion-content>
+    </div>
+  </ion-app>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/dist/ionic/ionic.esm.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+  <script type="module">
+    let seccion = 'Inicio';
+    const menu = document.querySelector('#navigation-menu');
+    const menuList = menu?.querySelector('ion-list');
+    const sectionTitle = document.querySelector('#section-title');
+    const welcomeTitle = document.querySelector('#welcome-title');
+    const sectionDescription = document.querySelector('#section-description');
+
+    if (!menu || !menuList || !sectionTitle || !welcomeTitle || !sectionDescription) {
+      throw new Error('No se encontraron los elementos necesarios para la navegación.');
+    }
+
+    async function irA(opcion) {
+      seccion = opcion;
+      sectionTitle.textContent = seccion;
+      welcomeTitle.textContent = seccion === 'Inicio' ? '¡Bienvenido!' : seccion;
+      sectionDescription.textContent = seccion === 'Inicio'
+        ? 'Selecciona una opción del menú lateral.'
+        : `Estás en la sección ${seccion}.`;
+
+      await menu.close();
+      alert('Has seleccionado: ' + seccion);
+    }
+
+    menuList.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const item = event.target.closest('ion-item[data-section]');
+      const opcion = item?.getAttribute('data-section');
+      if (!opcion) return;
+
+      void irA(opcion);
+    });
+  </script>
+</body>
+</html>

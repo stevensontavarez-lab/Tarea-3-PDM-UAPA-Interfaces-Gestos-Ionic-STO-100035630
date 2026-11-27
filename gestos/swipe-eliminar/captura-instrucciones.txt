@@ -1,0 +1,2 @@
+Captura pendiente: desliza un vehículo a la izquierda para mostrar "Eliminar".
+Guarda una captura PNG real de la app como captura.png en esta carpeta.

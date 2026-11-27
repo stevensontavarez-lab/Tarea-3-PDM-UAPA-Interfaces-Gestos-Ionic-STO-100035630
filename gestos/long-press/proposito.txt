@@ -1,0 +1,1 @@
+Mantén pulsado un favorito para ver detalles, editar la nota, agregarlo al carrito, comenzar una nueva compra o quitarlo.

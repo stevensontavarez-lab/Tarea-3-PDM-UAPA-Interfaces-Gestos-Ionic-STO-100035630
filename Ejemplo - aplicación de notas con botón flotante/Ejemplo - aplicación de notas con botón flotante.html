@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7ff">
+  <title>Ejemplo: aplicación de notas con botón flotante</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/css/ionic.bundle.css">
+  <link rel="stylesheet" href="Ejemplo - aplicación de notas con botón flotante.css">
+</head>
+<body>
+  <ion-app>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Mis notas</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <main class="notes-content">
+        <header class="page-heading">
+          <p class="eyebrow">EJERCICIOS PRÁCTICOS · 05</p>
+          <h1>Bienvenido a mis notas</h1>
+          <p class="intro">Aquí puedes organizar tus ideas y actividades.</p>
+        </header>
+
+        <ion-list aria-label="Mis notas">
+          <ion-item>
+            <ion-label>Estudiar Ionic</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>Realizar tareas</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>Preparar proyecto final</ion-label>
+          </ion-item>
+        </ion-list>
+      </main>
+
+      <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+        <ion-fab-button color="primary" aria-label="Abrir opciones de notas">
+          <ion-icon name="add" aria-hidden="true"></ion-icon>
+        </ion-fab-button>
+
+        <ion-fab-list side="top">
+          <ion-fab-button id="new-note" color="success" aria-label="Crear una nueva nota">
+            <ion-icon name="document-text" aria-hidden="true"></ion-icon>
+          </ion-fab-button>
+          <ion-fab-button id="new-photo" color="warning" aria-label="Tomar una fotografía">
+            <ion-icon name="camera" aria-hidden="true"></ion-icon>
+          </ion-fab-button>
+          <ion-fab-button id="new-list" color="tertiary" aria-label="Crear una nueva lista">
+            <ion-icon name="checkbox" aria-hidden="true"></ion-icon>
+          </ion-fab-button>
+        </ion-fab-list>
+      </ion-fab>
+    </ion-content>
+  </ion-app>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/dist/ionic/ionic.esm.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+  <script type="module">
+    function nuevaNota() {
+      alert('Crear una nueva nota');
+    }
+
+    function nuevaFoto() {
+      alert('Tomar una fotografía');
+    }
+
+    function nuevaLista() {
+      alert('Crear una nueva lista');
+    }
+
+    const newNoteButton = document.querySelector('#new-note');
+    const newPhotoButton = document.querySelector('#new-photo');
+    const newListButton = document.querySelector('#new-list');
+
+    if (!newNoteButton || !newPhotoButton || !newListButton) {
+      throw new Error('No se encontraron todas las opciones del botón flotante.');
+    }
+
+    newNoteButton.addEventListener('click', nuevaNota);
+    newPhotoButton.addEventListener('click', nuevaFoto);
+    newListButton.addEventListener('click', nuevaLista);
+  </script>
+</body>
+</html>

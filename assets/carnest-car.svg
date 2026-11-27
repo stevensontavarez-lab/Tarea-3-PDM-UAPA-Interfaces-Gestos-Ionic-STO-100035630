@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="140" y1="50" x2="1050" y2="680" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#203b5e"/>
+      <stop offset=".58" stop-color="#101e32"/>
+      <stop offset="1" stop-color="#09121f"/>
+    </linearGradient>
+    <linearGradient id="body" x1="214" y1="337" x2="1009" y2="537" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8ec4ff"/>
+      <stop offset=".3" stop-color="#377fda"/>
+      <stop offset=".72" stop-color="#1553a4"/>
+      <stop offset="1" stop-color="#79aef3"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="410" y1="248" x2="803" y2="376" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a8d7ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#233c5a" stop-opacity=".88"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 196 -476 0 603 539)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#347bd0" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#347bd0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="120" y="346" width="973" height="300" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v720H0z"/>
+  <path fill="url(#glow)" d="M127 343h953v393H127z"/>
+  <path stroke="#b6d6ff" stroke-opacity=".1" d="M0 536h1200"/>
+  <path stroke="#b6d6ff" stroke-opacity=".07" d="M0 575h1200"/>
+  <path fill="#02070e" fill-opacity=".72" filter="url(#shadow)" d="M194 487h819v65H194z"/>
+  <path d="m244 455 43-87c16-33 42-61 75-78l80-42c24-13 51-20 79-20h192c40 0 76 16 103 44l89 94 74 30c24 10 41 34 41 60v45c0 23-19 42-42 42H254c-30 0-54-24-54-54v-9c0-10 15-21 44-25Z" fill="url(#body)" stroke="#b9ddff" stroke-opacity=".8" stroke-width="5"/>
+  <path d="m394 354 46-75c11-18 31-29 53-29h118v104H394Z" fill="url(#glass)" stroke="#c6e4ff" stroke-opacity=".5" stroke-width="4"/>
+  <path d="M630 250h83c25 0 49 10 66 29l68 75H630V250Z" fill="url(#glass)" stroke="#c6e4ff" stroke-opacity=".5" stroke-width="4"/>
+  <path stroke="#dceeff" stroke-opacity=".45" stroke-width="5" d="m616 250-4 208"/>
+  <path d="M260 431h44m644-28 64 18" stroke="#d8eaff" stroke-width="9" stroke-linecap="round"/>
+  <path d="M205 443h69v39h-54c-15 0-27-12-27-27v-1c0-6 5-11 12-11Z" fill="#ffb267"/>
+  <path d="M941 437h78c8 0 14 6 14 14v8c0 10-8 18-18 18h-79l5-40Z" fill="#ff5475"/>
+  <path d="M376 467h489" stroke="#cce4ff" stroke-opacity=".5" stroke-width="4"/>
+  <path d="M454 393h82" stroke="#e2f1ff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="385" cy="500" r="78" fill="#07101c" stroke="#7ea7d5" stroke-width="9"/>
+  <circle cx="385" cy="500" r="47" fill="#263e5b" stroke="#b9d8fa" stroke-width="7"/>
+  <circle cx="385" cy="500" r="17" fill="#91b8e4"/>
+  <path stroke="#b9d8fa" stroke-width="7" d="M385 453v94m47-47h-94m33-33 33 66m0-66-33 66"/>
+  <circle cx="853" cy="500" r="78" fill="#07101c" stroke="#7ea7d5" stroke-width="9"/>
+  <circle cx="853" cy="500" r="47" fill="#263e5b" stroke="#b9d8fa" stroke-width="7"/>
+  <circle cx="853" cy="500" r="17" fill="#91b8e4"/>
+  <path stroke="#b9d8fa" stroke-width="7" d="M853 453v94m47-47h-94m33-33 33 66m0-66-33 66"/>
+  <path d="M98 625h1004" stroke="#9fcaff" stroke-opacity=".08" stroke-width="3"/>
+  <text x="60" y="96" fill="#d7eaff" fill-opacity=".72" font-family="Arial,sans-serif" font-size="24" letter-spacing="8">CARNEST · VERIFIED SELECTION</text>
+</svg>

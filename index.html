@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030817">
+  <title>CarNest / Gestos Táctiles &amp; Interfaces de Entrada</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/css/ionic.bundle.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <ion-app>
+    <header class="project-heading" aria-labelledby="project-title">
+      <p class="project-kicker">ISW-307 · SEMANA 3</p>
+      <h1 id="project-title">Gestos Táctiles &amp; Interfaces de Entrada</h1>
+      <p class="project-meta">PROGRAMACIÓN DE DISPOSITIVOS MÓVILES / SEMANA 03 <span aria-hidden="true">•</span> TAREA N.º 3: Prototipo con interfaces de entrada y gestos de movimiento utilizando Ionic, HTML y JavaScript</p>
+    </header>
+    <div class="phone-frame">
+    <ion-menu content-id="phone-content" menu-id="main-menu" side="start" type="overlay">
+      <ion-header>
+        <ion-toolbar>
+          <ion-title><span class="brand"><span>Car</span><span>Nest</span></span></ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <ion-list class="side-menu-list" lines="none">
+          <ion-item button detail="false" data-go="catalog" class="menu-link selected"><ion-icon slot="start" name="car-sport-outline"></ion-icon><ion-label>Explorar vehículos</ion-label></ion-item>
+          <ion-item button detail="false" data-go="favorites" class="menu-link"><ion-icon slot="start" name="heart-outline"></ion-icon><ion-label>Mis favoritos</ion-label></ion-item>
+          <ion-item button detail="false" data-go="cart" class="menu-link"><ion-icon slot="start" name="cart-outline"></ion-icon><ion-label>Mi carrito</ion-label></ion-item>
+          <ion-item button detail="false" data-go="orders" class="menu-link"><ion-icon slot="start" name="checkmark-done-outline"></ion-icon><ion-label>Mis pedidos</ion-label></ion-item>
+          <ion-item button detail="false" data-go="review" class="menu-link"><ion-icon slot="start" name="receipt-outline"></ion-icon><ion-label>Mi reserva</ion-label></ion-item>
+          <ion-item button detail="false" data-go="profile" class="menu-link"><ion-icon slot="start" name="person-circle-outline"></ion-icon><ion-label>Mi cuenta</ion-label></ion-item>
+        </ion-list>
+        <div class="menu-note"><span class="shield">✓</span><span>Vehículos inspeccionados y verificados por CarNest.</span></div>
+      </ion-content>
+    </ion-menu>
+  <main class="app-shell ion-page" id="phone-content" aria-label="CarNest">
+    <!-- 01 · Crear cuenta -->
+    <section class="screen signup-screen active" id="signup" aria-labelledby="signup-title">
+      <div class="status"><span>9:41</span><span>5G&nbsp; ▰</span></div>
+      <header class="brand-row">
+        <a class="brand" href="#" aria-label="CarNest"><span>Car</span><span>Nest</span></a>
+        <span class="step-pill">01 / 05</span>
+        <ion-menu-button menu="main-menu" class="menu-trigger" aria-label="Abrir navegación"></ion-menu-button>
+      </header>
+      <div class="hero-photo signup-photo" role="img" aria-label="Automóvil destacado"></div>
+      <h1 id="signup-title">Tu próximo auto.<br>Tu próxima historia.</h1>
+      <p class="muted intro">Crea tu cuenta y encuentra dónde empezar.</p>
+
+      <form id="signup-form" class="signup-form">
+        <label for="full-name">Nombre completo</label>
+        <input id="full-name" name="name" type="text" placeholder="Ana Martínez" autocomplete="name" required>
+        <label for="email">Correo electrónico</label>
+        <input id="email" name="email" type="email" placeholder="ana.martinez@ejemplo.com" autocomplete="email" required>
+        <label for="password">Contraseña</label>
+        <div class="password-wrap">
+          <input id="password" name="password" type="password" placeholder="••••••••••••" minlength="8" required>
+          <button class="password-toggle" type="button" aria-label="Mostrar contraseña" id="toggle-password">◉</button>
+        </div>
+        <small class="hint">Usa 8 caracteres, una letra y un número.</small>
+        <label class="consent"><input type="checkbox" id="terms" required><span>Acepto los términos y el aviso de privacidad.</span></label>
+        <button class="primary-btn" type="submit">Crear cuenta <span>→</span></button>
+      </form>
+      <button class="text-btn guest-btn" type="button" data-go="catalog">Explorar sin registrarme</button>
+      <div class="home-indicator"></div>
+    </section>
+
+    <!-- 02 · Catálogo -->
+    <ion-content class="screen catalog-screen" id="catalog" aria-labelledby="catalog-title">
+      <ion-refresher slot="fixed" id="catalog-refresher">
+        <ion-refresher-content pulling-text="Desliza para actualizar" refreshing-spinner="crescent" refreshing-text="Actualizando catálogo..."></ion-refresher-content>
+      </ion-refresher>
+      <div class="status"><span>9:41</span><span>5G&nbsp; ▰</span></div>
+      <header class="brand-row">
+        <a class="brand" href="#" aria-label="CarNest"><span>Car</span><span>Nest</span></a>
+        <span class="step-pill blue">CATÁLOGO</span>
+        <div class="header-actions">
+          <button class="header-cart" type="button" data-go="cart" aria-label="Abrir carrito">
+            <ion-icon name="cart-outline"></ion-icon><span id="cart-count" hidden>0</span>
+          </button>
+          <ion-menu-button menu="main-menu" class="menu-trigger" aria-label="Abrir navegación"></ion-menu-button>
+        </div>
+      </header>
+      <p class="eyebrow">Selección CarNest</p>
+      <h1 id="catalog-title">Encuentra tu<br>próxima aventura.</h1>
+      <div class="trust-strip"><span class="shield">✓</span><span>Inspeccionados. Verificados. Para ti.</span></div>
+      <section class="vehicle-carousel" aria-label="Vehículos disponibles">
+        <div class="carousel-viewport" id="vehicle-carousel">
+          <div class="carousel-track" id="vehicle-carousel-track">
+            <article class="vehicle-slide" aria-label="Vehículo 1 de 4">
+              <ion-card class="vehicle-card">
+                <div class="vehicle-photo" role="img" aria-label="BMW M4 azul">
+                  <span class="availability">DISPONIBLE</span>
+                </div>
+                <div class="vehicle-info">
+                  <h2>BMW M4 Competition</h2>
+                  <p class="muted">2024&nbsp; · &nbsp;12.500 km&nbsp; · &nbsp;Automático</p>
+                  <div class="vehicle-bottom">
+                    <strong>US$72.500</strong>
+                    <button class="small-primary" type="button" data-view-vehicle="m4">Ver vehículo</button>
+                    <button class="cart-add-button" type="button" data-add-to-cart="m4" aria-label="Agregar BMW M4 al carrito"><ion-icon name="cart-outline"></ion-icon><span>Carrito</span></button>
+                    <button class="order-button" type="button" data-order-vehicle="m4">Hacer pedido</button>
+                  </div>
+                </div>
+              </ion-card>
+            </article>
+            <article class="vehicle-slide" aria-label="Vehículo 2 de 4">
+              <ion-card class="vehicle-card">
+                <div class="vehicle-photo vehicle-photo-suv" role="img" aria-label="Volvo XC60 azul">
+                  <span class="availability">DISPONIBLE</span>
+                </div>
+                <div class="vehicle-info">
+                  <h2>Volvo XC60 Recharge</h2>
+                  <p class="muted">2023&nbsp; · &nbsp;18.200 km&nbsp; · &nbsp;Híbrido</p>
+                  <div class="vehicle-bottom">
+                    <strong>US$54.900</strong>
+                    <button class="small-primary" type="button" data-view-vehicle="x5">Ver vehículo</button>
+                    <button class="cart-add-button" type="button" data-add-to-cart="x5" aria-label="Agregar Volvo XC60 al carrito"><ion-icon name="cart-outline"></ion-icon><span>Carrito</span></button>
+                    <button class="order-button" type="button" data-order-vehicle="x5">Hacer pedido</button>
+                  </div>
+                </div>
+              </ion-card>
+            </article>
+            <article class="vehicle-slide" aria-label="Vehículo 3 de 4">
+              <ion-card class="vehicle-card">
+                <div class="vehicle-photo vehicle-photo-sport" role="img" aria-label="Porsche 911 rojo">
+                  <span class="availability">DISPONIBLE</span>
+                </div>
+                <div class="vehicle-info">
+                  <h2>Porsche 911 Carrera</h2>
+                  <p class="muted">2022&nbsp; · &nbsp;9.800 km&nbsp; · &nbsp;Automático</p>
+                  <div class="vehicle-bottom">
+                    <strong>US$98.000</strong>
+                    <button class="small-primary" type="button" data-view-vehicle="911">Ver vehículo</button>
+                    <button class="cart-add-button" type="button" data-add-to-cart="911" aria-label="Agregar Porsche 911 al carrito"><ion-icon name="cart-outline"></ion-icon><span>Carrito</span></button>
+                    <button class="order-button" type="button" data-order-vehicle="911">Hacer pedido</button>
+                  </div>
+                </div>
+              </ion-card>
+            </article>
+            <article class="vehicle-slide" aria-label="Vehículo 4 de 4">
+              <ion-card class="vehicle-card">
+                <div class="vehicle-photo vehicle-photo-crossover" role="img" aria-label="Audi Q5 gris">
+                  <span class="availability">DISPONIBLE</span>
+                </div>
+                <div class="vehicle-info">
+                  <h2>Audi Q5 S line</h2>
+                  <p class="muted">2024&nbsp; · &nbsp;8.400 km&nbsp; · &nbsp;Híbrido</p>
+                  <div class="vehicle-bottom">
+                    <strong>US$48.900</strong>
+                    <button class="small-primary" type="button" data-view-vehicle="audi">Ver vehículo</button>
+                    <button class="cart-add-button" type="button" data-add-to-cart="audi" aria-label="Agregar Audi Q5 al carrito"><ion-icon name="cart-outline"></ion-icon><span>Carrito</span></button>
+                    <button class="order-button" type="button" data-order-vehicle="audi">Hacer pedido</button>
+                  </div>
+                </div>
+              </ion-card>
+            </article>
+          </div>
+        </div>
+        <div class="carousel-controls" aria-label="Controles del catálogo">
+          <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Vehículo anterior"><ion-icon name="chevron-back-outline"></ion-icon></button>
+          <div class="carousel-pagination">
+            <span id="carousel-counter" aria-live="polite">01 / 04</span>
+            <div class="carousel-dots">
+              <button class="carousel-dot active" type="button" data-carousel-to="0" aria-label="Mostrar BMW M4"></button>
+              <button class="carousel-dot" type="button" data-carousel-to="1" aria-label="Mostrar Volvo XC60"></button>
+              <button class="carousel-dot" type="button" data-carousel-to="2" aria-label="Mostrar Porsche 911"></button>
+              <button class="carousel-dot" type="button" data-carousel-to="3" aria-label="Mostrar Audi Q5"></button>
+            </div>
+          </div>
+          <button class="carousel-arrow" type="button" data-carousel-next aria-label="Siguiente vehículo"><ion-icon name="chevron-forward-outline"></ion-icon></button>
+        </div>
+      </section>
+      <nav class="bottom-nav" aria-label="Navegación">
+        <button class="nav-item selected" type="button" data-go="catalog"><span>⌂</span>Explorar</button>
+        <button class="nav-item" type="button" data-go="favorites"><span>♡</span>Favoritos</button>
+        <button class="nav-item" type="button" data-go="profile"><span>♙</span>Mi cuenta</button>
+      </nav>
+      <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="catalog-fab">
+        <ion-fab-button color="primary" aria-label="Abrir acciones">
+          <ion-icon name="apps-outline"></ion-icon>
+        </ion-fab-button>
+        <ion-fab-list side="top">
+          <ion-fab-button color="danger" aria-label="Abrir favoritos"
+            data-go="favorites"
+            data-fab-message="¡Acción realizada! Abriste tus vehículos favoritos.">
+            <ion-icon name="heart-outline"></ion-icon>
+          </ion-fab-button>
+          <ion-fab-button color="success" aria-label="Abrir carrito"
+            data-go="cart"
+            data-fab-message="¡Acción realizada! Entraste a tu carrito de compras.">
+            <ion-icon name="cart-outline"></ion-icon>
+          </ion-fab-button>
+          <ion-fab-button color="tertiary" aria-label="Consultar pedidos"
+            data-go="orders"
+            data-fab-message="¡Acción realizada! Consultaste tus pedidos.">
+            <ion-icon name="receipt-outline"></ion-icon>
+          </ion-fab-button>
+          <ion-fab-button color="warning" aria-label="Abrir mi cuenta"
+            data-go="profile"
+            data-fab-message="¡Acción realizada! Abriste tu cuenta CarNest.">
+            <ion-icon name="person-outline"></ion-icon>
+          </ion-fab-button>
+          <ion-fab-button color="medium" aria-label="Ver detalles del vehículo"
+            data-go="detail"
+            data-fab-message="¡Acción realizada! Abriste los detalles del vehículo.">
+            <ion-icon name="car-sport-outline"></ion-icon>
+          </ion-fab-button>
+        </ion-fab-list>
+      </ion-fab>
+      <div class="home-indicator"></div>
+    </ion-content>
+
+    <!-- Interfaz 2 · Favoritos -->
+    <ion-content class="screen favorites-screen" id="favorites" aria-labelledby="favorites-title">
+      <div class="status"><span>9:41</span><span>5G&nbsp; ▰</span></div>
+      <header class="screen-header">
+        <button class="back-btn" type="button" data-go="catalog" aria-label="Volver">←</button>
+        <h2>Tu selección</h2>
+        <ion-menu-button menu="main-menu" class="menu-trigger" aria-label="Abrir navegación"></ion-menu-button>
+      </header>
+      <p class="eyebrow">GUARDADOS PARA TI</p>
+      <h1 id="favorites-title">Tus próximos<br>kilómetros.</h1>
+      <p class="muted favorites-intro">Desliza un vehículo para quitarlo o mantenlo pulsado para ver más opciones.</p>
+      <ion-card class="favorites-card">
+        <ion-list id="favorites-list" lines="none">
+          <ion-item-sliding class="favorite-row" data-vehicle-id="m4">
+            <ion-item button detail="false" class="favorite-item" data-go="detail">
+              <ion-thumbnail slot="start"><img src="assets/carnest-car.svg" alt="BMW M4 azul"></ion-thumbnail>
+              <ion-label><h2>BMW M4 Competition</h2><p>2024 · 12.500 km · Automático</p><p class="favorite-price">US$72.500</p><p class="favorite-note" hidden></p></ion-label>
+              <ion-button slot="end" fill="clear" class="favorite-buy" data-order-vehicle="m4" aria-label="Nueva compra: BMW M4"><ion-icon slot="icon-only" name="bag-add-outline"></ion-icon></ion-button>
+              <ion-icon slot="end" name="heart" class="favorite-heart" aria-label="Guardado"></ion-icon>
+            </ion-item>
+            <ion-item-options side="end">
+              <ion-item-option color="danger" expandable data-remove-vehicle="m4"><ion-icon slot="top" name="trash-outline"></ion-icon>Quitar</ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+          <ion-item-sliding class="favorite-row" data-vehicle-id="x5">
+            <ion-item button detail="false" class="favorite-item" data-go="detail">
+              <ion-thumbnail slot="start"><img src="assets/carnest-suv.svg" alt="Volvo XC60 azul"></ion-thumbnail>
+              <ion-label><h2>Volvo XC60 Recharge</h2><p>2023 · 18.200 km · Híbrido</p><p class="favorite-price">US$54.900</p><p class="favorite-note" hidden></p></ion-label>
+              <ion-button slot="end" fill="clear" class="favorite-buy" data-order-vehicle="x5" aria-label="Nueva compra: Volvo XC60"><ion-icon slot="icon-only" name="bag-add-outline"></ion-icon></ion-button>
+              <ion-icon slot="end" name="heart" class="favorite-heart" aria-label="Guardado"></ion-icon>
+            </ion-item>
+            <ion-item-options side="end">
+              <ion-item-option color="danger" expandable data-remove-vehicle="x5"><ion-icon slot="top" name="trash-outline"></ion-icon>Quitar</ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+          <ion-item-sliding class="favorite-row" data-vehicle-id="911">
+            <ion-item button detail="false" class="favorite-item" data-go="detail">
+              <ion-thumbnail slot="start"><img src="assets/carnest-sport.svg" alt="Porsche 911 rojo"></ion-thumbnail>
+              <ion-label><h2>Porsche 911 Carrera</h2><p>2022 · 9.800 km · Automático</p><p class="favorite-price">US$98.000</p><p class="favorite-note" hidden></p></ion-label>
+              <ion-button slot="end" fill="clear" class="favorite-buy" data-order-vehicle="911" aria-label="Nueva compra: Porsche 911"><ion-icon slot="icon-only" name="bag-add-outline"></ion-icon></ion-button>
+              <ion-icon slot="end" name="heart" class="favorite-heart" aria-label="Guardado"></ion-icon>
+            </ion-item>
+            <ion-item-options side="end">
+              <ion-item-option color="danger" expandable data-remove-vehicle="911"><ion-icon slot="top" name="trash-outline"></ion-icon>Quitar</ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+          <ion-item-sliding class="favorite-row" data-vehicle-id="audi">
+            <ion-item button detail="false" class="favorite-item" data-go="detail">
+              <ion-thumbnail slot="start"><img src="assets/carnest-crossover.svg" alt="Audi Q5 gris"></ion-thumbnail>
+              <ion-label><h2>Audi Q5 S line</h2><p>2024 · 8.400 km · Híbrido</p><p class="favorite-price">US$48.900</p><p class="favorite-note" hidden></p></ion-label>
+              <ion-button slot="end" fill="clear" class="favorite-buy" data-order-vehicle="audi" aria-label="Nueva compra: Audi Q5"><ion-icon slot="icon-only" name="bag-add-outline"></ion-icon></ion-button>
+              <ion-icon slot="end" name="heart" class="favorite-heart" aria-label="Guardado"></ion-icon>
+            </ion-item>
+            <ion-item-options side="end">
+              <ion-item-option color="danger" expandable data-remove-vehicle="audi"><ion-icon slot="top" name="trash-outline"></ion-icon>Quitar</ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+        </ion-list>
+      </ion-card>
+      <div class="favorite-actions">
+        <button class="primary-btn" type="button" data-go="catalog">Nueva compra <span>→</span></button>
+        <button class="text-btn" type="button" data-go="cart"><ion-icon name="cart-outline"></ion-icon> Ir al carrito</button>
+      </div>
+      <p class="favorites-footnote"><ion-icon name="information-circle-outline"></ion-icon> Tus favoritos se mantienen durante esta sesión.</p>
+      <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="favorites-fab">
+        <ion-fab-button size="small" aria-label="Volver al catálogo" data-go="catalog"><ion-icon name="search-outline"></ion-icon></ion-fab-button>
+      </ion-fab>
+      <div class="home-indicator"></div>
+    </ion-content>
+
+    <!-- Carrito · Selección de productos -->
+    <ion-content class="screen cart-screen" id="cart" aria-labelledby="cart-title">
+      <div class="status"><span>9:41</span><span>5G&nbsp; ▰</span></div>
+      <header class="screen-header">
+        <button class="back-btn" type="button" data-go="catalog" aria-label="Volver">←</button>
+        <h2>Mi carrito</h2>
+        <ion-menu-button menu="main-menu" class="menu-trigger" aria-label="Abrir navegación"></ion-menu-button>
+      </header>
+      <p class="eyebrow">TU SELECCIÓN CARNEST</p>
+      <h1 id="cart-title" class="cart-heading">Listo para tu<br>próxima compra.</h1>
+      <div id="cart-empty" class="cart-empty">
+        <ion-icon name="cart-outline"></ion-icon>
+        <h2>Tu carrito está vacío</h2>
+        <p>Agrega un vehículo del catálogo para empezar.</p>
+        <button class="primary-btn" type="button" data-go="catalog">Explorar vehículos <span>→</span></button>
+      </div>
+      <ion-list id="cart-list" class="cart-list" lines="none" aria-live="polite"></ion-list>
+      <section id="cart-summary" class="cart-summary" hidden>
+        <div><span>Productos</span><strong id="cart-item-count">0</strong></div>
+        <div><span>Total seleccionado</span><strong id="cart-subtotal">US$0</strong></div>
+        <button class="primary-btn" type="button" id="checkout-cart">Comprar primer vehículo <span>→</span></button>
+        <button class="text-btn clear-cart" type="button" id="clear-cart">Vaciar carrito</button>
+      </section>
+      <div class="home-indicator"></div>
+    </ion-content>
+
+    <!-- Interfaz 3 · Cuenta -->
+    <ion-content class="screen profile-screen" id="profile" aria-labelledby="profile-title">
+      <div class="status"><span>9:41</span><span>5G&nbsp; ▰</span></div>
+      <header class="brand-row">
+        <a class="brand" href="#" aria-label="CarNest"><span>Car</span><span>Nest</span></a>
+        <span class="step-pill blue">TU ESPACIO</span>
+        <ion-menu-button menu="main-menu" class="menu-trigger" aria-label="Abrir navegación"></ion-menu-button>
+      </header>
+      <p class="eyebrow">BIENVENIDA A CARNEST</p>
+      <h1 id="profile-title">Tu próxima historia<br>empieza aquí.</h1>
+      <ion-card class="profile-card">
+        <div class="profile-avatar"><ion-icon name="person-outline"></ion-icon></div>
+        <div class="profile-copy"><h2 id="profile-name">Ana Martínez</h2><p id="profile-email">ana.martinez@ejemplo.com</p></div>
+        <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+      </ion-card>
+      <h2 class="profile-section-title">Accesos rápidos</h2>
+      <ion-card class="profile-links">
+        <ion-list lines="none">
+          <ion-item button detail="true" data-go="favorites"><ion-icon slot="start" name="heart-outline"></ion-icon><ion-label><h2>Mis favoritos</h2><p>Vehículos que guardaste</p></ion-label></ion-item>
+          <ion-item button detail="true" data-go="cart"><ion-icon slot="start" name="cart-outline"></ion-icon><ion-label><h2>Mi carrito</h2><p>Productos listos para comprar</p></ion-label></ion-item>
+          <ion-item button detail="true" data-go="orders"><ion-icon slot="start" name="checkmark-done-outline"></ion-icon><ion-label><h2>Mis pedidos</h2><p>Consulta el estado de tus pedidos</p></ion-label></ion-item>
+          <ion-item button detail="true" data-go="review"><ion-icon slot="start" name="receipt-outline"></ion-icon><ion-label><h2>Mi reserva</h2><p>Revisa tu proceso de compra</p></ion-label></ion-item>
+          <ion-item button detail="true" data-go="signup"><ion-icon slot="start" name="create-outline"></ion-icon><ion-label><h2>Actualizar mis datos</h2><p>Nombre y correo de contacto</p></ion-label></ion-item>
+        </ion-list>
+      </ion-card>
+      <aside class="profile-confidence"><ion-icon name="shield-checkmark-outline"></ion-icon><span>Compra con confianza: cada vehículo pasa una inspección verificada.</span></aside>
+      <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="profile-fab">
+        <ion-fab-button size="small" aria-label="Explorar vehículos" data-go="catalog"><ion-icon name="car-sport-outline"></ion-icon></ion-fab-button>
+      </ion-fab>
+      <div class="home-indicator"></div>
+    </ion-content>
+
+    <!-- Pedidos · Historial -->
+    <ion-content class="screen orders-screen" id="orders" aria-labelledby="orders-title">
+      <div class="status"><span>9:41</span><span>5G&nbsp; ▰</span></div>
+      <header class="screen-header">
+        <button class="back-btn" type="button" data-go="catalog" aria-label="Volver">←</button>
+        <h2 id="orders-title">Mis pedidos</h2>
+        <ion-menu-button menu="main-menu" class="menu-trigger" aria-label="Abrir navegación"></ion-menu-button>
+      </header>
+      <p class="eyebrow">SEGUIMIENTO CARNEST</p>
+      <h1 class="orders-heading">Tu próximo auto,<br>a un paso.</h1>
+      <p class="muted orders-intro">Crea un pedido y sigue su estado hasta completarlo.</p>
+      <div id="orders-empty" class="orders-empty">
+        <ion-icon name="receipt-outline"></ion-icon>
+        <h2>Aún no tienes pedidos</h2>
+        <p>Elige un vehículo del catálogo para empezar.</p>
+        <button class="primary-btn" type="button" data-go="catalog">Explorar vehículos <span>→</span></button>
+      </div>
+      <ion-list id="orders-list" class="orders-list" lines="none" aria-live="polite"></ion-list>
+      <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="orders-fab">
+        <ion-fab-button size="small" aria-label="Crear un pedido" data-new-order="m4"><ion-icon name="add-outline"></ion-icon></ion-fab-button>
+      </ion-fab>
+      <div class="home-indicator"></div>
+    </ion-content>
+
+    <!-- Pedidos · Crear -->
+    <section class="screen order-form-screen" id="new-order" aria-labelledby="new-order-title">
+      <div class="status"><span>9:41</span><span>5G&nbsp; ▰</span></div>
+      <header class="screen-header">
+        <button class="back-btn" type="button" data-go="catalog" aria-label="Volver">←</button>
+        <h2>Nuevo pedido</h2>
+        <ion-menu-button menu="main-menu" class="menu-trigger" aria-label="Abrir navegación"></ion-menu-button>
+      </header>
+      <p class="eyebrow">PEDIDO DE VEHÍCULO</p>
+      <h1 id="new-order-title">Comienza tu<br>próxima historia.</h1>
+      <ion-card class="order-vehicle-card">
+        <img src="assets/carnest-car.svg" alt="Ilustración del vehículo seleccionado">
+        <ion-card-content>
+          <span class="muted">VEHÍCULO SELECCIONADO</span>
+          <h2 id="order-vehicle-name">BMW M4 Competition</h2>
+          <strong id="order-vehicle-price">US$72.500</strong>
+        </ion-card-content>
+      </ion-card>
+      <form id="new-order-form" class="order-form">
+        <label for="order-customer-name">Nombre completo</label>
+        <input id="order-customer-name" name="name" autocomplete="name" required>
+        <label for="order-customer-email">Correo electrónico</label>
+        <input id="order-customer-email" name="email" type="email" autocomplete="email" required>
+        <label class="order-consent"><input id="order-consent" type="checkbox" required><span>Confirmo que deseo solicitar este vehículo.</span></label>
+        <button class="primary-btn" type="submit">Realizar pedido <span>→</span></button>
+      </form>
+      <button class="text-btn orders-link" type="button" data-go="orders">Ver mis pedidos</button>
+      <div class="home-indicator"></div>
+    </section>
+
+    <!-- Pedidos · Confirmación -->
+    <section class="screen order-success-screen" id="order-confirmation" aria-labelledby="order-confirmation-title">
+      <div class="status"><span>9:41</span><span>5G&nbsp; ▰</span></div>
+      <header class="brand-row confirmation-header"><span class="header-title">Estado del pedido</span><ion-menu-button menu="main-menu" class="menu-trigger" aria-label="Abrir navegación"></ion-menu-button></header>
+      <div class="success-mark"><ion-icon name="checkmark-outline"></ion-icon></div>
+      <h1 id="order-confirmation-title">¡Pedido realizado!</h1>
+      <p class="muted success-copy">Recibimos tu solicitud. Ya puedes seguir el pedido desde tu cuenta.</p>
+      <ion-card class="order-receipt">
+        <ion-card-content>
+          <span class="receipt-label">PEDIDO <span id="order-confirmation-id">CN-0001</span></span>
+          <h2 id="order-confirmation-vehicle">BMW M4 Competition</h2>
+          <p id="order-confirmation-price">US$72.500</p>
+          <ion-badge color="primary" id="order-confirmation-status">Pedido realizado</ion-badge>
+        </ion-card-content>
+      </ion-card>
+      <button class="primary-btn complete-order-btn" type="button" id="complete-order">Marcar pedido completado <span>✓</span></button>
+      <button class="text-btn orders-link" type="button" data-go="orders">Volver a mis pedidos</button>
+      <div class="home-indicator"></div>
+    </section>
+
+    <!-- 03 · Detalle -->
+    <section class="screen detail-screen" id="detail" aria-labelledby="detail-title">
+      <div class="status"><span>9:41</span><span>5G&nbsp; ▰</span></div>
+      <header class="screen-header">
+        <button class="back-btn" type="button" data-go="catalog" aria-label="Volver">←</button>
+        <h2>Detalle del vehículo</h2><span class="muted">3 / 5</span>
+      </header>
+      <div class="detail-photo vehicle-photo" id="zoom-surface" aria-label="Imagen ampliable del BMW M4">
+        <img class="zoom-image" src="assets/carnest-car.svg" alt="BMW M4 azul, pellizca para ampliar">
+        <span class="inspected">INSPECCIONADO</span>
+      </div>
+      <p class="zoom-hint"><ion-icon name="scan-outline"></ion-icon> Pellizca la imagen para acercar o alejar</p>
+      <h1 id="detail-title" class="detail-title">BMW M4</h1>
+      <p class="muted detail-subtitle">Competition Coupé · Azul metalizado</p>
+      <div class="spec-grid">
+        <div><span>Año</span><strong>2024</strong></div>
+        <div><span>Recorrido</span><strong>12.500 km</strong></div>
+        <div><span>Potencia</span><strong>510 HP</strong></div>
+      </div>
+      <h3 class="section-heading">Diseñado para disfrutar el camino</h3>
+      <p class="description">Motor 3.0 biturbo, tracción integral y caja automática. Historial de servicio verificado.</p>
+      <p class="location"><span>⌖</span> CarNest · Sucursal Centro</p>
+      <div class="price-dock">
+        <div><span>Precio del vehículo</span><strong>US$72.500</strong></div>
+        <span class="no-charge">Reserva sin pago</span>
+        <button class="primary-btn" type="button" data-go="review">Reservar este auto <span>→</span></button>
+      </div>
+      <div class="home-indicator"></div>
+    </section>
+
+    <!-- 04 · Revisar reserva -->
+    <section class="screen review-screen" id="review" aria-labelledby="review-title">
+      <div class="status"><span>9:41</span><span>5G&nbsp; ▰</span></div>
+      <header class="screen-header">
+        <button class="back-btn" type="button" data-go="detail" aria-label="Volver">←</button>
+        <h2 id="review-title">Revisa tu reserva</h2><span class="muted">4 / 5</span>
+      </header>
+      <h1 class="review-heading">A un paso de tu auto.</h1>
+      <p class="muted review-subheading">Revisa los datos antes de confirmar.</p>
+      <article class="selected-vehicle">
+        <div class="mini-photo vehicle-photo" role="img" aria-label="BMW M4 azul"></div>
+        <div><h3>BMW M4 Competition</h3><p class="muted">2024 · Azul metalizado</p><strong>US$72.500</strong></div>
+      </article>
+      <h3 class="section-heading contact-heading">Datos de contacto</h3>
+      <div class="contact-card"><strong id="review-name">Ana Martínez</strong><span id="review-email">ana.martinez@ejemplo.com</span></div>
+      <h3 class="section-heading summary-heading">Resumen transparente</h3>
+      <div class="breakdown">
+        <div><span>Precio del vehículo</span><strong>US$72.500</strong></div>
+        <div><span>Cargo por reservar</span><strong>US$0</strong></div>
+        <hr>
+        <div class="total"><span>A pagar hoy</span><strong>US$0</strong></div>
+      </div>
+      <p class="validity"><span>◷</span> Reserva válida durante 48 horas.</p>
+      <p class="fine-print">No se realiza ningún cobro ni compra definitiva.<br>El asesor confirmará impuestos, matrícula y entrega.</p>
+      <button class="primary-btn confirm-btn" type="button" id="confirm-booking">Confirmar reserva sin pago <span>→</span></button>
+      <p class="back-note">Puedes volver y revisar el vehículo.</p>
+      <div class="home-indicator"></div>
+    </section>
+
+    <!-- 05 · Confirmación -->
+    <section class="screen confirmation-screen" id="confirmation" aria-labelledby="confirmation-title">
+      <div class="status"><span>9:41</span><span>5G&nbsp; ▰</span></div>
+      <header class="brand-row confirmation-header"><span class="header-title">Tu reserva</span><span class="muted">5 / 5</span></header>
+      <div class="success-mark">✓</div>
+      <h1 id="confirmation-title">¡Tu próximo auto<br>ya tiene tu nombre!</h1>
+      <p class="muted success-copy">Reserva recibida. El siguiente paso<br>lo damos contigo.</p>
+      <article class="receipt">
+        <span class="receipt-label">RESERVA · CN-2048</span>
+        <h2>BMW M4 Competition</h2>
+        <p class="muted">US$72.500 · Sin pago realizado</p>
+        <span class="receipt-valid">◷ &nbsp; Válida por 48 h desde la confirmación</span>
+      </article>
+      <h3 class="next-title">¿Qué sigue?</h3>
+      <div class="next-steps">
+        <p><b>01</b><span>Un asesor te contacta en 24 h hábiles.</span></p>
+        <p><b>02</b><span>Coordinamos tu visita y la compra.</span></p>
+      </div>
+      <button class="primary-btn return-btn" type="button" data-go="catalog">Volver al catálogo <span>→</span></button>
+      <button class="text-btn review-again" type="button" data-go="review">Revisar datos de la reserva</button>
+      <div class="home-indicator"></div>
+    </section>
+  </main>
+  </div>
+  <p class="student-signature">Stevenson Tavarez Osorio / 100035630</p>
+  </ion-app>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/dist/ionic/ionic.esm.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

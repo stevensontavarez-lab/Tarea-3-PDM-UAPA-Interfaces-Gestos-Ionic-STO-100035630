@@ -1,0 +1,34 @@
+<ion-content class="screen favorites-screen" id="favorites">
+  <header class="screen-header">
+    <h1>Tu selección</h1>
+    <ion-menu-button menu="main-menu" aria-label="Abrir navegación"></ion-menu-button>
+  </header>
+  <div class="favorite-actions">
+    <ion-button expand="block" data-go="catalog">Nueva compra</ion-button>
+    <ion-button expand="block" fill="outline" data-go="cart"><ion-icon slot="start" name="cart-outline"></ion-icon>Mi carrito</ion-button>
+  </div>
+  <ion-card class="favorites-card">
+    <ion-list id="favorites-list" lines="none">
+      <ion-item-sliding data-vehicle-id="m4">
+        <ion-item button detail="false" class="favorite-item">
+          <ion-thumbnail slot="start"><img src="../../assets/carnest-car.svg" alt="BMW M4 azul"></ion-thumbnail>
+          <ion-label>
+            <h2>BMW M4 Competition</h2>
+            <p>2024 · 12.500 km · Automático</p>
+            <p class="favorite-price">US$72.500</p>
+          </ion-label>
+          <ion-button slot="end" fill="clear" data-order-vehicle="m4" aria-label="Nueva compra: BMW M4"><ion-icon slot="icon-only" name="bag-add-outline"></ion-icon></ion-button>
+          <ion-icon slot="end" name="heart"></ion-icon>
+        </ion-item>
+        <ion-item-options side="end">
+          <ion-item-option color="danger" expandable data-remove-vehicle="m4">
+            <ion-icon slot="top" name="trash-outline"></ion-icon>Quitar
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    </ion-list>
+  </ion-card>
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button data-go="catalog" aria-label="Volver al catálogo"><ion-icon name="search-outline"></ion-icon></ion-fab-button>
+  </ion-fab>
+</ion-content>

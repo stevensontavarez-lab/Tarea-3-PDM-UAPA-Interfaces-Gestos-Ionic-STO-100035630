@@ -1,0 +1,28 @@
+.favorites-card {
+  --background: var(--panel);
+  --color: var(--white);
+  margin: 0;
+  border-radius: 17px;
+  box-shadow: none;
+}
+
+.favorite-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.favorite-actions ion-button {
+  min-height: 42px;
+  --border-radius: 11px;
+}
+
+.favorite-item {
+  --background: var(--panel);
+  --color: var(--white);
+  --min-height: 96px;
+  touch-action: pan-y;
+}
+
+.favorite-price { color: var(--blue-light); font-weight: 700; }

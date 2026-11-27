@@ -1,0 +1,38 @@
+<ion-content class="screen catalog-screen" id="catalog">
+  <ion-refresher slot="fixed" id="catalog-refresher">
+    <ion-refresher-content pulling-text="Desliza para actualizar" refreshing-spinner="crescent"></ion-refresher-content>
+  </ion-refresher>
+  <header class="brand-row">
+    <a class="brand" href="#" aria-label="CarNest"><span>Car</span><span>Nest</span></a>
+    <ion-menu-button menu="main-menu" aria-label="Abrir navegación"></ion-menu-button>
+  </header>
+  <p class="eyebrow">Selección CarNest</p>
+  <h1>Encuentra tu próxima aventura.</h1>
+  <div class="vehicle-carousel" aria-label="Vehículos disponibles; desliza para explorar">
+    <div class="vehicle-carousel-track">
+      <ion-card class="vehicle-card vehicle-slide">
+        <img src="../../assets/carnest-car.svg" alt="BMW M4 Competition azul">
+        <ion-card-header><ion-card-title>BMW M4 Competition</ion-card-title><ion-card-subtitle>2024 · 12.500 km · Automático</ion-card-subtitle></ion-card-header>
+        <ion-card-content><strong>US$72.500</strong><ion-button data-view-vehicle="m4">Ver vehículo</ion-button><ion-button fill="outline" data-add-to-cart="m4">Agregar al carrito</ion-button><ion-button fill="clear" data-order-vehicle="m4">Hacer pedido</ion-button></ion-card-content>
+      </ion-card>
+      <ion-card class="vehicle-card vehicle-slide">
+        <img src="../../assets/carnest-suv.svg" alt="Volvo XC60 Recharge azul">
+        <ion-card-header><ion-card-title>Volvo XC60 Recharge</ion-card-title><ion-card-subtitle>2023 · 18.200 km · Híbrido</ion-card-subtitle></ion-card-header>
+        <ion-card-content><strong>US$54.900</strong><ion-button data-view-vehicle="x5">Ver vehículo</ion-button><ion-button fill="outline" data-add-to-cart="x5">Agregar al carrito</ion-button><ion-button fill="clear" data-order-vehicle="x5">Hacer pedido</ion-button></ion-card-content>
+      </ion-card>
+      <ion-card class="vehicle-card vehicle-slide">
+        <img src="../../assets/carnest-sport.svg" alt="Porsche 911 Carrera rojo">
+        <ion-card-header><ion-card-title>Porsche 911 Carrera</ion-card-title><ion-card-subtitle>2022 · 9.800 km · Automático</ion-card-subtitle></ion-card-header>
+        <ion-card-content><strong>US$98.000</strong><ion-button data-view-vehicle="911">Ver vehículo</ion-button><ion-button fill="outline" data-add-to-cart="911">Agregar al carrito</ion-button><ion-button fill="clear" data-order-vehicle="911">Hacer pedido</ion-button></ion-card-content>
+      </ion-card>
+      <ion-card class="vehicle-card vehicle-slide">
+        <img src="../../assets/carnest-crossover.svg" alt="Audi Q5 S line gris">
+        <ion-card-header><ion-card-title>Audi Q5 S line</ion-card-title><ion-card-subtitle>2024 · 8.400 km · Híbrido</ion-card-subtitle></ion-card-header>
+        <ion-card-content><strong>US$48.900</strong><ion-button data-view-vehicle="audi">Ver vehículo</ion-button><ion-button fill="outline" data-add-to-cart="audi">Agregar al carrito</ion-button><ion-button fill="clear" data-order-vehicle="audi">Hacer pedido</ion-button></ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button data-go="favorites" aria-label="Ir a favoritos"><ion-icon name="heart-outline"></ion-icon></ion-fab-button>
+  </ion-fab>
+</ion-content>

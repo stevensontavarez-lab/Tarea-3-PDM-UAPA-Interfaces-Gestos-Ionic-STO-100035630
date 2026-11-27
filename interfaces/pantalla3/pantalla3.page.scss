@@ -1,0 +1,12 @@
+.profile-card,
+.profile-links {
+  --background: var(--panel);
+  --color: var(--white);
+  margin: 16px 0;
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.profile-card { display: flex; align-items: center; gap: 14px; padding: 16px; }
+.profile-card > ion-icon { color: var(--blue-light); font-size: 32px; }
+.profile-links ion-item { --background: transparent; --color: var(--white); }

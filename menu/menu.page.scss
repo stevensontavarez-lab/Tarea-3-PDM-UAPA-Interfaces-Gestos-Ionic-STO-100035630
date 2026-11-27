@@ -1,0 +1,42 @@
+.phone-frame {
+  position: relative;
+  isolation: isolate;
+  width: min(390px, calc(100vw - 24px));
+  min-height: 844px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #172235;
+  border-radius: 28px;
+}
+
+.phone-frame > ion-menu {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+}
+
+ion-menu {
+  --width: min(310px, 84vw);
+  --background: var(--panel-deep);
+}
+
+.menu-link {
+  --background: transparent;
+  --color: var(--muted);
+  --border-radius: 13px;
+}
+
+.menu-link.selected { --background: #183259; --color: var(--white); }
+
+@media (max-width: 420px) {
+  .phone-frame {
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+}

@@ -1,0 +1,3 @@
+Abre el menú lateral dentro del marco del teléfono y comprueba la opción seleccionada.
+Captura sus accesos a catálogo, favoritos, carrito, pedidos, reserva y cuenta.
+Guarda la imagen como captura.png en esta carpeta.

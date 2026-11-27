@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7ff">
+  <title>Ejemplo: lista de tareas con opción para eliminar de varios usuarios</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/css/ionic.bundle.css">
+  <link rel="stylesheet" href="Ejemplo - lista de tareas con opción para eliminar de varios usuarios.css">
+</head>
+<body>
+  <ion-app>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Lista de tareas</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      <main class="page-content">
+        <header class="page-heading">
+          <p class="eyebrow">EJERCICIOS PRÁCTICOS · 03</p>
+          <h1>Tareas por usuario</h1>
+          <p class="intro">Desliza una tarea hacia la izquierda y pulsa “Eliminar”. El nombre del usuario se mostrará en la consola.</p>
+        </header>
+
+        <section class="task-panel" aria-label="Tareas de los usuarios">
+          <ion-list id="user-tasks" aria-label="Lista de tareas por usuario">
+            <ion-item-sliding>
+              <ion-item>
+                <ion-label>
+                  <h2>María Rodríguez</h2>
+                  <p>Realizar la tarea de Ionic</p>
+                </ion-label>
+              </ion-item>
+              <ion-item-options side="end">
+                <ion-item-option color="primary">
+                  Agregar tarea
+                </ion-item-option>
+                <ion-item-option color="warning">
+                  Tarea pospuesta
+                </ion-item-option>
+                <ion-item-option color="success">
+                  Almacenar tarea
+                </ion-item-option>
+                <ion-item-option color="danger" data-user="María Rodríguez">
+                  Eliminar
+                </ion-item-option>
+              </ion-item-options>
+            </ion-item-sliding>
+
+            <ion-item-sliding>
+              <ion-item>
+                <ion-label>
+                  <h2>Juan Pérez</h2>
+                  <p>Estudiar programación móvil</p>
+                </ion-label>
+              </ion-item>
+              <ion-item-options side="end">
+                <ion-item-option color="primary">
+                  Agregar tarea
+                </ion-item-option>
+                <ion-item-option color="warning">
+                  Tarea pospuesta
+                </ion-item-option>
+                <ion-item-option color="success">
+                  Almacenar tarea
+                </ion-item-option>
+                <ion-item-option color="danger" data-user="Juan Pérez">
+                  Eliminar
+                </ion-item-option>
+              </ion-item-options>
+            </ion-item-sliding>
+
+            <ion-item-sliding>
+              <ion-item>
+                <ion-label>
+                  <h2>Pedro Martínez</h2>
+                  <p>Entregar el proyecto final</p>
+                </ion-label>
+              </ion-item>
+              <ion-item-options side="end">
+                <ion-item-option color="primary">
+                  Agregar tarea
+                </ion-item-option>
+                <ion-item-option color="warning">
+                  Tarea pospuesta
+                </ion-item-option>
+                <ion-item-option color="success">
+                  Almacenar tarea
+                </ion-item-option>
+                <ion-item-option color="danger" data-user="Pedro Martínez">
+                  Eliminar
+                </ion-item-option>
+              </ion-item-options>
+            </ion-item-sliding>
+
+            <ion-item-sliding>
+              <ion-item>
+                <ion-label>
+                  <h2>Ana González</h2>
+                  <p>Practicar componentes Ionic</p>
+                </ion-label>
+              </ion-item>
+              <ion-item-options side="end">
+                <ion-item-option color="primary">
+                  Agregar tarea
+                </ion-item-option>
+                <ion-item-option color="warning">
+                  Tarea pospuesta
+                </ion-item-option>
+                <ion-item-option color="success">
+                  Almacenar tarea
+                </ion-item-option>
+                <ion-item-option color="danger" data-user="Ana González">
+                  Eliminar
+                </ion-item-option>
+              </ion-item-options>
+            </ion-item-sliding>
+          </ion-list>
+        </section>
+      </main>
+    </ion-content>
+  </ion-app>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/dist/ionic/ionic.esm.js"></script>
+  <script type="module">
+    function eliminar(usuario) {
+      console.log('Tarea eliminada de: ' + usuario);
+    }
+
+    const taskList = document.querySelector('#user-tasks');
+
+    if (!taskList) {
+      throw new Error('No se encontró la lista de tareas de los usuarios.');
+    }
+
+    taskList.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const option = event.target.closest('ion-item-option[data-user]');
+      const usuario = option?.getAttribute('data-user');
+      if (!usuario) return;
+
+      eliminar(usuario);
+    });
+  </script>
+</body>
+</html>

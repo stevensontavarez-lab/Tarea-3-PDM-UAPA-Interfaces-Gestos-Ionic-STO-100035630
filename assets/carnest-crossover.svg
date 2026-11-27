@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="130" y1="40" x2="1080" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#293548"/>
+      <stop offset="1" stop-color="#0a1421"/>
+    </linearGradient>
+    <linearGradient id="body" x1="200" y1="325" x2="1000" y2="550" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d4e0e6"/>
+      <stop offset=".4" stop-color="#8298a7"/>
+      <stop offset="1" stop-color="#c3d0d5"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="405" y1="228" x2="825" y2="374" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e2f5fc" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#394b61" stop-opacity=".92"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 185 -475 0 603 548)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#92b9d1" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#92b9d1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v720H0z"/>
+  <path fill="url(#glow)" d="M112 350h978v370H112z"/>
+  <path stroke="#d2e9f1" stroke-opacity=".1" d="M0 570h1200"/>
+  <path d="m172 452 50-93c20-37 59-60 101-60h130l60-65c30-32 72-50 116-50h174c37 0 73 14 100 40l110 105 93 29c31 10 52 39 52 71v70c0 34-28 62-62 62H222c-39 0-70-31-70-70v-16c0-11 9-20 20-23Z" fill="url(#body)" stroke="#f0f7f8" stroke-opacity=".8" stroke-width="5"/>
+  <path d="m378 345 62-78c16-20 40-31 65-31h168v109H378Zm330-109h96c31 0 61 12 83 34l75 75H708V236Z" fill="url(#glass)" stroke="#f1fafb" stroke-opacity=".55" stroke-width="4"/>
+  <path stroke="#edf6f6" stroke-opacity=".48" stroke-width="5" d="m704 237-4 216"/>
+  <path d="M187 431h76m700-20 100 28" stroke="#fff4e8" stroke-width="9" stroke-linecap="round"/>
+  <path d="M177 449h72v42h-56c-17 0-31-14-31-31v-1c0-6 6-10 15-10Z" fill="#ffd28c"/>
+  <path d="M1001 438h68c11 0 20 9 20 20v12c0 10-8 18-18 18h-78l8-50Z" fill="#ff617a"/>
+  <path d="M266 480h692" stroke="#f5fbfb" stroke-opacity=".52" stroke-width="4"/>
+  <circle cx="366" cy="510" r="76" fill="#07101c" stroke="#9eacb4" stroke-width="9"/>
+  <circle cx="366" cy="510" r="45" fill="#344452" stroke="#e6eff0" stroke-width="7"/>
+  <circle cx="366" cy="510" r="15" fill="#bacbd0"/>
+  <circle cx="856" cy="510" r="76" fill="#07101c" stroke="#9eacb4" stroke-width="9"/>
+  <circle cx="856" cy="510" r="45" fill="#344452" stroke="#e6eff0" stroke-width="7"/>
+  <circle cx="856" cy="510" r="15" fill="#bacbd0"/>
+  <text x="60" y="95" fill="#e1edf0" fill-opacity=".72" font-family="Arial,sans-serif" font-size="24" letter-spacing="8">CARNEST · URBAN EDITION</text>
+</svg>

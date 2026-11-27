@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="130" y1="30" x2="1060" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#30223d"/>
+      <stop offset="1" stop-color="#0b101d"/>
+    </linearGradient>
+    <linearGradient id="body" x1="180" y1="365" x2="1030" y2="548" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff9e85"/>
+      <stop offset=".42" stop-color="#c54f55"/>
+      <stop offset="1" stop-color="#e98578"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="430" y1="245" x2="805" y2="382" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f0c4d2" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#49344b" stop-opacity=".9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 185 -470 0 603 550)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e86472" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#e86472" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v720H0z"/>
+  <path fill="url(#glow)" d="M110 355h980v365H110z"/>
+  <path stroke="#f4c5d3" stroke-opacity=".1" d="M0 571h1200"/>
+  <path d="m158 463 95-43 87-88c36-36 83-58 134-61l130-8 97-47c33-16 69-25 106-25h95c41 0 78 19 103 51l79 104 73 25c31 11 52 41 52 74v37c0 37-30 67-67 67H215c-46 0-83-37-83-83v-1c0-2 10-3 26-2Z" fill="url(#body)" stroke="#ffd0c4" stroke-opacity=".78" stroke-width="5"/>
+  <path d="m389 344 49-46c24-22 55-35 88-36l166-9v93H389Zm335-93 72-35c25-12 51-18 79-18h26c27 0 52 12 69 33l84 112H724V251Z" fill="url(#glass)" stroke="#f8d8dc" stroke-opacity=".5" stroke-width="4"/>
+  <path stroke="#f6d5d8" stroke-opacity=".45" stroke-width="5" d="m718 250-4 211"/>
+  <path d="M165 448h80m754-35 104 27" stroke="#ffe0d8" stroke-width="9" stroke-linecap="round"/>
+  <path d="M147 458h77v40h-55c-18 0-33-15-33-33v-1c0-4 5-6 11-6Z" fill="#ffca87"/>
+  <path d="M1006 430h65c11 0 19 9 19 19v13c0 10-8 18-18 18h-76l10-50Z" fill="#ff5475"/>
+  <path d="M226 479h759" stroke="#ffe3dc" stroke-opacity=".48" stroke-width="4"/>
+  <circle cx="356" cy="505" r="74" fill="#07101c" stroke="#bb8a93" stroke-width="9"/>
+  <circle cx="356" cy="505" r="43" fill="#3b3042" stroke="#f5d1d5" stroke-width="7"/>
+  <circle cx="356" cy="505" r="15" fill="#d6b1b8"/>
+  <circle cx="878" cy="505" r="74" fill="#07101c" stroke="#bb8a93" stroke-width="9"/>
+  <circle cx="878" cy="505" r="43" fill="#3b3042" stroke="#f5d1d5" stroke-width="7"/>
+  <circle cx="878" cy="505" r="15" fill="#d6b1b8"/>
+  <text x="60" y="95" fill="#f3dbe3" fill-opacity=".72" font-family="Arial,sans-serif" font-size="24" letter-spacing="8">CARNEST · SPORT COLLECTION</text>
+</svg>

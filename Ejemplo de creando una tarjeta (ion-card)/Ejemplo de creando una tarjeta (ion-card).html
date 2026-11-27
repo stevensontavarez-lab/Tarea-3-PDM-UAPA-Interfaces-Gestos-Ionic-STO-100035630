@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7ff">
+  <title>Ejemplo de creando una tarjeta (ion-card)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/css/ionic.bundle.css">
+  <link rel="stylesheet" href="Ejemplo de creando una tarjeta (ion-card).css">
+</head>
+<body>
+  <ion-app>
+    <main class="page-content">
+      <header class="page-heading">
+        <p class="eyebrow">EJERCICIOS PRÁCTICOS · 01</p>
+        <h1>Componentes básicos</h1>
+        <p class="intro">Práctica de tarjetas y contenido con Ionic.</p>
+      </header>
+
+      <section class="exercise" aria-labelledby="exercise-title">
+        <p class="section-label">TARJETA INFORMATIVA</p>
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title id="exercise-title">
+              Programación Móvil
+            </ion-card-title>
+
+            <ion-card-subtitle>
+              Nivel básico
+            </ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>
+            Aprende a desarrollar aplicaciones
+            móviles utilizando Ionic.
+          </ion-card-content>
+
+          <ion-button fill="clear">
+            Ver más
+          </ion-button>
+        </ion-card>
+      </section>
+    </main>
+  </ion-app>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/dist/ionic/ionic.esm.js"></script>
+</body>
+</html>

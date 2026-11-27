@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7ff">
+  <title>Ejemplo creando una lista despegable</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/css/ionic.bundle.css">
+  <link rel="stylesheet" href="Ejemplo creando una lista despegable.css">
+</head>
+<body>
+  <ion-app>
+    <main class="page-content">
+      <header class="page-heading">
+        <p class="eyebrow">EJERCICIOS PRÁCTICOS · 02</p>
+        <h1>Lista deslizable</h1>
+        <p class="intro">Desliza una tarea hacia la izquierda para mostrar la opción de eliminar.</p>
+      </header>
+
+      <section class="exercise" aria-labelledby="list-heading">
+        <div class="list-heading">
+          <div>
+            <p class="section-label">MIS TAREAS</p>
+            <h2 id="list-heading">Pendientes</h2>
+          </div>
+          <span class="task-count" aria-label="4 tareas" aria-live="polite" aria-atomic="true">04</span>
+        </div>
+
+        <ion-list aria-label="Lista de tareas">
+          <ion-item-sliding>
+            <ion-item>
+              <ion-label>
+                Estudiar Ionic
+              </ion-label>
+            </ion-item>
+
+            <ion-item-options side="end">
+              <ion-item-option color="danger" data-delete-task>
+                Eliminar
+              </ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+
+          <ion-item-sliding>
+            <ion-item>
+              <ion-label>
+                Realizar la práctica
+              </ion-label>
+            </ion-item>
+
+            <ion-item-options side="end">
+              <ion-item-option color="danger" data-delete-task>
+                Eliminar
+              </ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+
+          <ion-item-sliding>
+            <ion-item>
+              <ion-label>
+                Entregar la tarea
+              </ion-label>
+            </ion-item>
+
+            <ion-item-options side="end">
+              <ion-item-option color="danger" data-delete-task>
+                Eliminar
+              </ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+
+          <ion-item-sliding>
+            <ion-item>
+              <ion-label>
+                Aprendí a utilizar Ionic en HTML
+              </ion-label>
+            </ion-item>
+
+            <ion-item-options side="end">
+              <ion-item-option color="danger" data-delete-task>
+                Eliminar
+              </ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+        </ion-list>
+        <p class="empty-state" hidden>No hay tareas pendientes.</p>
+      </section>
+    </main>
+  </ion-app>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/dist/ionic/ionic.esm.js"></script>
+  <script type="module">
+    const taskList = document.querySelector('ion-list');
+    const taskCount = document.querySelector('.task-count');
+    const emptyState = document.querySelector('.empty-state');
+
+    if (!taskList || !taskCount || !emptyState) {
+      throw new Error('No se encontraron los elementos necesarios para gestionar las tareas.');
+    }
+
+    taskList.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const deleteOption = event.target.closest('ion-item-option[data-delete-task]');
+      const task = deleteOption?.closest('ion-item-sliding');
+      if (!task) return;
+
+      task.remove();
+
+      const remainingTasks = taskList.querySelectorAll('ion-item-sliding').length;
+      taskCount.textContent = String(remainingTasks).padStart(2, '0');
+      taskCount.setAttribute(
+        'aria-label',
+        `${remainingTasks} ${remainingTasks === 1 ? 'tarea' : 'tareas'}`
+      );
+      emptyState.hidden = remainingTasks !== 0;
+    });
+  </script>
+</body>
+</html>
