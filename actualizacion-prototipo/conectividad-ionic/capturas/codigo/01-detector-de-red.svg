@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="510" viewBox="0 0 1280 510">
+  <rect width="1280" height="510" rx="18" fill="#101820"/>
+  <rect x="0" y="0" width="1280" height="78" rx="18" fill="#172733"/>
+  <text x="38" y="49" fill="#f3f7fa" font-family="Segoe UI, sans-serif" font-size="29" font-weight="700">01 · Detector de red</text>
+  <text x="40" y="112" fill="#91a9b8" font-family="Consolas, monospace" font-size="17">detector_red/network.service.js · NetworkService.initialize()</text>
+  <g fill="#c6e8d4" font-family="Consolas, monospace" font-size="20">
+    <text x="42" y="164"><tspan fill="#708797">34</tspan><tspan dx="22">initialize() {</tspan></text>
+    <text x="42" y="196"><tspan fill="#708797">35</tspan><tspan dx="22">  if (this.initialized) return;</tspan></text>
+    <text x="42" y="228"><tspan fill="#708797">36</tspan><tspan dx="22">  if (this.isNative) {</tspan></text>
+    <text x="42" y="260"><tspan fill="#708797">37</tspan><tspan dx="22">    this.initializeNativeNetwork();</tspan></text>
+    <text x="42" y="292"><tspan fill="#708797">38</tspan><tspan dx="22">  } else {</tspan></text>
+    <text x="42" y="324"><tspan fill="#708797">39</tspan><tspan dx="22">    global.addEventListener('online', this.handleOnline);</tspan></text>
+    <text x="42" y="356"><tspan fill="#708797">40</tspan><tspan dx="22">    global.addEventListener('offline', this.handleOffline);</tspan></text>
+    <text x="42" y="388"><tspan fill="#708797">41</tspan><tspan dx="22">  }</tspan></text>
+    <text x="42" y="420"><tspan fill="#708797">42</tspan><tspan dx="22">  this.initialized = true;</tspan></text>
+    <text x="42" y="452"><tspan fill="#708797">43</tspan><tspan dx="22">}</tspan></text>
+  </g>
+  <text x="40" y="488" fill="#8ea3b1" font-family="Segoe UI, sans-serif" font-size="15">En web escucha online/offline; en móvil inicializa el plugin @capacitor/network.</text>
+</svg>

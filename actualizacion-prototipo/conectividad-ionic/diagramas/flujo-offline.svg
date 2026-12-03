@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570" role="img" aria-labelledby="title description">
+  <title id="title">Flujo offline y sincronización automática de CarNest</title>
+  <desc id="description">La aplicación detecta la conexión, guarda registros en Ionic Storage y, al recuperar internet, los envía a la API para confirmación.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#8ab6ff"/>
+    </marker>
+    <style>
+      .box { fill:#111d30; stroke:#3978ff; stroke-width:2 }
+      .title { fill:#f5f8ff; font:700 19px Arial,sans-serif }
+      .text { fill:#c4d2e7; font:15px Arial,sans-serif }
+      .edge { fill:none; stroke:#8ab6ff; stroke-width:2.5; marker-end:url(#arrow) }
+      .caption { fill:#a9b8ce; font:14px Arial,sans-serif }
+    </style>
+  </defs>
+  <rect width="1000" height="570" rx="24" fill="#07101f"/>
+  <text x="500" y="46" text-anchor="middle" class="title">CarNest · conexión, guardado y sincronización</text>
+
+  <rect class="box" x="55" y="105" width="245" height="105" rx="16"/>
+  <text class="title" x="177" y="145" text-anchor="middle">Detector de red</text>
+  <text class="text" x="177" y="176" text-anchor="middle">En línea / Sin conexión</text>
+
+  <rect class="box" x="375" y="105" width="245" height="105" rx="16"/>
+  <text class="title" x="497" y="145" text-anchor="middle">Aplicación CarNest</text>
+  <text class="text" x="497" y="176" text-anchor="middle">Formulario y cola de pendientes</text>
+
+  <rect class="box" x="700" y="105" width="245" height="105" rx="16"/>
+  <text class="title" x="822" y="145" text-anchor="middle">@ionic/storage</text>
+  <text class="text" x="822" y="176" text-anchor="middle">Guarda localmente · Pendiente</text>
+
+  <rect class="box" x="375" y="345" width="245" height="105" rx="16"/>
+  <text class="title" x="497" y="385" text-anchor="middle">Servicio de sync</text>
+  <text class="text" x="497" y="416" text-anchor="middle">Reintenta al recuperar internet</text>
+
+  <rect class="box" x="700" y="345" width="245" height="105" rx="16"/>
+  <text class="title" x="822" y="385" text-anchor="middle">API de sincronización</text>
+  <text class="text" x="822" y="416" text-anchor="middle">Confirma la recepción del dato</text>
+
+  <path class="edge" d="M300 157h65"/>
+  <text class="caption" x="332" y="142" text-anchor="middle">estado</text>
+  <path class="edge" d="M620 157h65"/>
+  <text class="caption" x="652" y="142" text-anchor="middle">guardar</text>
+  <path class="edge" d="M822 210v82q0 26-28 26h-79"/>
+  <text class="caption" x="834" y="272">pendientes</text>
+  <path class="edge" d="M620 397h65"/>
+  <text class="caption" x="652" y="382" text-anchor="middle">POST + datos</text>
+  <path class="edge" d="M700 425H640q-20 0-20-20"/>
+  <text class="caption" x="675" y="455" text-anchor="middle">confirmación</text>
+  <path class="edge" d="M497 345V237q0-27-27-27h-4"/>
+  <text class="caption" x="510" y="280">actualiza estado</text>
+  <text class="caption" x="500" y="515" text-anchor="middle">Si la API no confirma, el registro permanece local y pendiente.</text>
+</svg>

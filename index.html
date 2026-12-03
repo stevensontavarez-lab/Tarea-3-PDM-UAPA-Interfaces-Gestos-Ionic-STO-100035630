@@ -1,23 +1,24 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#030817">
-  <title>CarNest / Gestos Táctiles &amp; Interfaces de Entrada</title>
+  <meta name="description" content="CarNest: detector de conexión, almacenamiento offline y sincronización automática.">
+  <title>CarNest · Interfaces y conectividad</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/css/ionic.bundle.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261202-2229">
 </head>
 <body>
   <ion-app>
     <header class="project-heading" aria-labelledby="project-title">
-      <p class="project-kicker">ISW-307 · SEMANA 3</p>
-      <h1 id="project-title">Gestos Táctiles &amp; Interfaces de Entrada</h1>
-      <p class="project-meta">PROGRAMACIÓN DE DISPOSITIVOS MÓVILES / SEMANA 03 <span aria-hidden="true">•</span> TAREA N.º 3: Prototipo con interfaces de entrada y gestos de movimiento utilizando Ionic, HTML y JavaScript</p>
+      <p class="project-kicker">ISW-307 · SEMANA 4</p>
+      <h1 id="project-title">CarNest · Conectividad y modo offline</h1>
+      <p class="project-meta">PROGRAMACIÓN DE DISPOSITIVOS MÓVILES / TAREA DE CONECTIVIDAD <span aria-hidden="true">•</span> Detecta la red, guarda datos localmente y sincroniza al reconectar.</p>
     </header>
     <div class="phone-frame">
     <ion-menu content-id="phone-content" menu-id="main-menu" side="start" type="overlay">
@@ -34,6 +35,7 @@
           <ion-item button detail="false" data-go="orders" class="menu-link"><ion-icon slot="start" name="checkmark-done-outline"></ion-icon><ion-label>Mis pedidos</ion-label></ion-item>
           <ion-item button detail="false" data-go="review" class="menu-link"><ion-icon slot="start" name="receipt-outline"></ion-icon><ion-label>Mi reserva</ion-label></ion-item>
           <ion-item button detail="false" data-go="profile" class="menu-link"><ion-icon slot="start" name="person-circle-outline"></ion-icon><ion-label>Mi cuenta</ion-label></ion-item>
+          <ion-item button detail="false" data-go="offline" class="menu-link"><ion-icon slot="start" name="cloud-offline-outline"></ion-icon><ion-label>Conectividad y modo offline</ion-label></ion-item>
         </ion-list>
         <div class="menu-note"><span class="shield">✓</span><span>Vehículos inspeccionados y verificados por CarNest.</span></div>
       </ion-content>
@@ -334,6 +336,7 @@
           <ion-item button detail="true" data-go="orders"><ion-icon slot="start" name="checkmark-done-outline"></ion-icon><ion-label><h2>Mis pedidos</h2><p>Consulta el estado de tus pedidos</p></ion-label></ion-item>
           <ion-item button detail="true" data-go="review"><ion-icon slot="start" name="receipt-outline"></ion-icon><ion-label><h2>Mi reserva</h2><p>Revisa tu proceso de compra</p></ion-label></ion-item>
           <ion-item button detail="true" data-go="signup"><ion-icon slot="start" name="create-outline"></ion-icon><ion-label><h2>Actualizar mis datos</h2><p>Nombre y correo de contacto</p></ion-label></ion-item>
+          <ion-item button detail="true" data-go="offline"><ion-icon slot="start" name="cloud-offline-outline"></ion-icon><ion-label><h2>Conectividad y modo offline</h2><p>Consulta la red y sincroniza datos guardados</p></ion-label></ion-item>
         </ion-list>
       </ion-card>
       <aside class="profile-confidence"><ion-icon name="shield-checkmark-outline"></ion-icon><span>Compra con confianza: cada vehículo pasa una inspección verificada.</span></aside>
@@ -498,12 +501,69 @@
       <button class="text-btn review-again" type="button" data-go="review">Revisar datos de la reserva</button>
       <div class="home-indicator"></div>
     </section>
+
+    <!-- Conectividad y modo offline -->
+    <ion-content class="screen offline-screen" id="offline" aria-labelledby="connectivity-title">
+      <div class="status"><span>9:41</span><span>5G&nbsp; ▰</span></div>
+      <header class="screen-header">
+        <button class="back-btn" type="button" data-go="profile" aria-label="Volver a Mi cuenta">←</button>
+        <h2>CarNest · Conectividad</h2>
+        <ion-menu-button menu="main-menu" class="menu-trigger" aria-label="Abrir navegación"></ion-menu-button>
+      </header>
+      <section class="connectivity-card" aria-labelledby="connectivity-title">
+        <h2 id="connectivity-title" class="offline-section-title"><ion-icon name="pulse-outline"></ion-icon> Estado de conexión</h2>
+        <div class="connection-controls" aria-label="Controles de conectividad de demostración">
+          <button id="airplane-toggle-button" class="connection-toggle" type="button" aria-pressed="false">
+            <ion-icon name="airplane-outline" aria-hidden="true"></ion-icon>
+            <span>Activar modo avión</span>
+          </button>
+          <button id="wifi-toggle-button" class="connection-toggle wifi-toggle" type="button" aria-pressed="false">
+            <ion-icon name="wifi-outline" aria-hidden="true"></ion-icon>
+            <span>Activar Wi-Fi</span>
+          </button>
+        </div>
+        <div id="network-state" class="network-state" role="status" aria-live="polite">
+          <span class="network-state-dot" aria-hidden="true"></span>
+          <strong id="network-state-label">Comprobando…</strong>
+        </div>
+        <p id="network-detail" class="offline-description">Detectando el estado de la red.</p>
+        <div class="connectivity-detail-row"><span>Tipo de red</span><strong id="network-type-label">Comprobando…</strong></div>
+        <div class="wifi-check-row">
+          <span><ion-icon name="wifi-outline"></ion-icon> Wi-Fi de la computadora</span>
+          <button id="check-wifi-button" class="wifi-check-button" type="button">Comprobar</button>
+        </div>
+        <p id="computer-wifi-status" class="computer-wifi-status" role="status" aria-live="polite">Pulsa Comprobar para verificar la red local.</p>
+        <div class="connectivity-detail-row"><span>Registros pendientes</span><strong id="offline-pending-count">0</strong></div>
+        <p id="sync-feedback" class="sync-feedback" role="status" aria-live="polite">La sincronización automática está activa.</p>
+      </section>
+
+      <section class="offline-data-card" aria-labelledby="offline-records-title">
+        <div class="offline-section-heading">
+          <h2 id="offline-records-title" class="offline-section-title"><ion-icon name="document-text-outline"></ion-icon> Datos guardados</h2>
+          <span id="offline-record-count">0</span>
+        </div>
+        <p class="offline-description">Se guardan primero en este dispositivo. Se marcarán Sincronizado cuando el servidor confirme la recepción.</p>
+        <form id="offline-entry-form" class="offline-entry-form">
+          <label for="offline-entry">Nueva información</label>
+          <textarea id="offline-entry" name="content" rows="2" maxlength="1000" placeholder="Escribe información para guardar…" required></textarea>
+          <button id="save-offline-button" class="save-offline-btn" type="submit"><ion-icon name="sync-outline"></ion-icon> Sincronizar</button>
+        </form>
+        <p id="offline-records-empty" class="offline-records-empty">Todavía no hay información guardada.</p>
+        <ul id="offline-records" class="offline-records" aria-live="polite"></ul>
+      </section>
+      <div class="home-indicator"></div>
+    </ion-content>
   </main>
   </div>
   <p class="student-signature">Stevenson Tavarez Osorio / 100035630</p>
   </ion-app>
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/dist/ionic/ionic.esm.js"></script>
-  <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
-  <script src="app.js" defer></script>
+  <script>
+    if (window.location.protocol === 'file:') {
+      const previewScript = document.createElement('script');
+      previewScript.src = 'browser-preview.js?v=20261202-2229';
+      document.head.append(previewScript);
+    }
+  </script>
+  <script type="module" src="native-entry.js?v=20261202-2229"></script>
 </body>
 </html>

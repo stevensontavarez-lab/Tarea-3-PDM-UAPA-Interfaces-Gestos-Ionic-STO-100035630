@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="770" viewBox="0 0 1280 770">
+  <rect width="1280" height="770" rx="18" fill="#101820"/>
+  <rect x="0" y="0" width="1280" height="78" rx="18" fill="#172733"/>
+  <text x="38" y="49" fill="#f3f7fa" font-family="Segoe UI, sans-serif" font-size="29" font-weight="700">06 · API: validar, guardar y confirmar</text>
+  <text x="40" y="116" fill="#91a9b8" font-family="Consolas, monospace" font-size="17">sync-api/Program.cs · POST /api/records/sync</text>
+  <g fill="#c6e8d4" font-family="Consolas, monospace" font-size="17">
+    <text x="42" y="158"><tspan fill="#708797">51</tspan><tspan dx="22">app.MapPost("/api/records/sync", async (SyncRequest request) =&gt;</tspan></text>
+    <text x="42" y="184"><tspan fill="#708797">52</tspan><tspan dx="22">{</tspan></text>
+    <text x="42" y="210"><tspan fill="#708797">53</tspan><tspan dx="22">  if (string.IsNullOrWhiteSpace(request.Id) ||</tspan></text>
+    <text x="42" y="236"><tspan fill="#708797">54</tspan><tspan dx="22">      request.Id.Length &gt; 128 ||</tspan></text>
+    <text x="42" y="262"><tspan fill="#708797">55</tspan><tspan dx="22">      string.IsNullOrWhiteSpace(request.Content) ||</tspan></text>
+    <text x="42" y="288"><tspan fill="#708797">56</tspan><tspan dx="22">      request.Content.Length &gt; 1000 ||</tspan></text>
+    <text x="42" y="314"><tspan fill="#708797">57</tspan><tspan dx="22">      request.CreatedAt is null)</tspan></text>
+    <text x="42" y="340"><tspan fill="#708797">58</tspan><tspan dx="22">  {</tspan></text>
+    <text x="42" y="366"><tspan fill="#708797">59</tspan><tspan dx="22">    return Results.BadRequest(new { accepted = false, error = "El registro no es válido." });</tspan></text>
+    <text x="42" y="392"><tspan fill="#708797">60</tspan><tspan dx="22">  }</tspan></text>
+    <text x="42" y="418"><tspan fill="#708797">62</tspan><tspan dx="22">  var result = await store.SaveAsync(request);</tspan></text>
+    <text x="42" y="444"><tspan fill="#708797">63</tspan><tspan dx="22">  if (!result.Accepted)</tspan></text>
+    <text x="42" y="470"><tspan fill="#708797">64</tspan><tspan dx="22">  {</tspan></text>
+    <text x="42" y="496"><tspan fill="#708797">65</tspan><tspan dx="22">    return Results.Conflict(new { accepted = false, error = "El identificador ya existe con otros datos." });</tspan></text>
+    <text x="42" y="522"><tspan fill="#708797">66</tspan><tspan dx="22">  }</tspan></text>
+    <text x="42" y="548"><tspan fill="#708797">68</tspan><tspan dx="22">  return Results.Ok(new</tspan></text>
+    <text x="42" y="574"><tspan fill="#708797">69</tspan><tspan dx="22">  {</tspan></text>
+    <text x="42" y="600"><tspan fill="#708797">70</tspan><tspan dx="22">    accepted = true,</tspan></text>
+    <text x="42" y="626"><tspan fill="#708797">71</tspan><tspan dx="22">    id = request.Id,</tspan></text>
+    <text x="42" y="652"><tspan fill="#708797">72</tspan><tspan dx="22">    duplicate = result.Duplicate</tspan></text>
+    <text x="42" y="678"><tspan fill="#708797">73</tspan><tspan dx="22">  });</tspan></text>
+    <text x="42" y="704"><tspan fill="#708797">74</tspan><tspan dx="22">});</tspan></text>
+  </g>
+  <text x="40" y="740" fill="#8ea3b1" font-family="Segoe UI, sans-serif" font-size="15">La respuesta incluye accepted e id; el cliente usa ambos para confirmar el registro.</text>
+</svg>

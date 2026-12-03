@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650">
+  <rect width="1280" height="650" rx="18" fill="#101820"/>
+  <rect x="0" y="0" width="1280" height="78" rx="18" fill="#172733"/>
+  <text x="38" y="49" fill="#f3f7fa" font-family="Segoe UI, sans-serif" font-size="29" font-weight="700">04 · Sincronización automática al reconectar</text>
+  <text x="40" y="116" fill="#91a9b8" font-family="Consolas, monospace" font-size="17">modo_offline/sync.service.js · initialize() y confirmación</text>
+  <g fill="#c6e8d4" font-family="Consolas, monospace" font-size="18">
+    <text x="42" y="158"><tspan fill="#708797">13</tspan><tspan dx="22">initialize() {</tspan></text>
+    <text x="42" y="186"><tspan fill="#708797">14</tspan><tspan dx="22">  if (this.unsubscribe) return;</tspan></text>
+    <text x="42" y="214"><tspan fill="#708797">15</tspan><tspan dx="22">  this.unsubscribe = this.network.addListener(status =&gt; {</tspan></text>
+    <text x="42" y="242"><tspan fill="#708797">16</tspan><tspan dx="22">    const reconnected = !this.lastConnected &amp;&amp; status.connected;</tspan></text>
+    <text x="42" y="270"><tspan fill="#708797">17</tspan><tspan dx="22">    this.lastConnected = status.connected;</tspan></text>
+    <text x="42" y="298"><tspan fill="#708797">18</tspan><tspan dx="22">    if (reconnected) this.startAutomaticSync();</tspan></text>
+    <text x="42" y="326"><tspan fill="#708797">19</tspan><tspan dx="22">  });</tspan></text>
+    <text x="42" y="354"><tspan fill="#708797">20</tspan><tspan dx="22">}</tspan></text>
+    <text x="42" y="404"><tspan fill="#708797">56</tspan><tspan dx="22">const accepted = await this.sender(record);</tspan></text>
+    <text x="42" y="432"><tspan fill="#708797">57</tspan><tspan dx="22">if (accepted !== true) {</tspan></text>
+    <text x="42" y="460"><tspan fill="#708797">58</tspan><tspan dx="22">  throw new Error('El servidor no confirmó la recepción del registro.');</tspan></text>
+    <text x="42" y="488"><tspan fill="#708797">59</tspan><tspan dx="22">}</tspan></text>
+    <text x="42" y="516"><tspan fill="#708797">60</tspan><tspan dx="22">const updated = await this.storage.markSynced(record.id, record.content);</tspan></text>
+    <text x="42" y="544"><tspan fill="#708797">61</tspan><tspan dx="22">if (updated.status === 'synced') {</tspan></text>
+    <text x="42" y="572"><tspan fill="#708797">62</tspan><tspan dx="22">  this.notify('Dato sincronizado.');</tspan></text>
+    <text x="42" y="600"><tspan fill="#708797">63</tspan><tspan dx="22">}</tspan></text>
+  </g>
+  <text x="40" y="632" fill="#8ea3b1" font-family="Segoe UI, sans-serif" font-size="15">Sin confirmación del servidor, el registro permanece pendiente para un nuevo intento.</text>
+</svg>

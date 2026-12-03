@@ -1,4 +1,4 @@
-const screens = Array.from(document.querySelectorAll('.screen'));
+﻿const screens = Array.from(document.querySelectorAll('.screen'));
 const menu = document.querySelector('ion-menu[menu-id="main-menu"]');
 const favoritesList = document.getElementById('favorites-list');
 const zoomSurface = document.getElementById('zoom-surface');
@@ -14,6 +14,22 @@ const carouselViewport = document.getElementById('vehicle-carousel');
 const carouselSlides = Array.from(carouselTrack.querySelectorAll('.vehicle-slide'));
 const carouselDots = Array.from(document.querySelectorAll('.carousel-dot'));
 const carouselCounter = document.getElementById('carousel-counter');
+const networkState = document.getElementById('network-state');
+const networkStateLabel = document.getElementById('network-state-label');
+const networkTypeLabel = document.getElementById('network-type-label');
+const networkDetail = document.getElementById('network-detail');
+const wifiStatusLabel = document.getElementById('computer-wifi-status');
+const offlinePendingCount = document.getElementById('offline-pending-count');
+const offlineRecordCount = document.getElementById('offline-record-count');
+const offlineRecordsList = document.getElementById('offline-records');
+const offlineRecordsEmpty = document.getElementById('offline-records-empty');
+const offlineEntryForm = document.getElementById('offline-entry-form');
+const offlineEntryInput = document.getElementById('offline-entry');
+const saveOfflineButton = document.getElementById('save-offline-button');
+const syncFeedback = document.getElementById('sync-feedback');
+const airplaneToggleButton = document.getElementById('airplane-toggle-button');
+const wifiToggleButton = document.getElementById('wifi-toggle-button');
+const syncingRecordIds = new Set();
 let carouselIndex = 0;
 let carouselPointerStart = null;
 const vehicles = {
@@ -155,7 +171,8 @@ function goTo(id, notificationMessage = null) {
     catalog: 'Estás accediendo a Explorar',
     favorites: 'Estás accediendo a favoritos',
     profile: 'Estás accediendo a Mi cuenta',
-    cart: 'Estás accediendo a tu carrito'
+    cart: 'Estás accediendo a tu carrito',
+    offline: 'Detector de conexión y modo offline'
   };
   if (previousScreen !== screen && (notificationMessage || entryMessages[id])) {
     showToast(notificationMessage || entryMessages[id]);
@@ -163,6 +180,14 @@ function goTo(id, notificationMessage = null) {
 }
 
 document.addEventListener('click', event => {
+  const wifiButton = event.target.closest('.status-wifi-button');
+  if (wifiButton) {
+    event.preventDefault();
+    goTo('offline');
+    toggleWifiMode();
+    return;
+  }
+
   const purchaseButton = event.target.closest('[data-order-vehicle], [data-new-order]');
   if (purchaseButton) {
     startOrder(purchaseButton.dataset.orderVehicle || purchaseButton.dataset.newOrder);
@@ -875,3 +900,386 @@ zoomSurface.addEventListener('dblclick', () => {
   zoomLevel = 1;
   zoomImage.style.transform = 'scale(1)';
 });
+
+function formatNetworkType(type) {
+  const labels = {
+    wifi: 'Wi-Fi',
+    cellular: 'Datos móviles',
+    ethernet: 'Ethernet',
+    bluetooth: 'Bluetooth',
+    none: 'Sin conexión',
+    unknown: 'No disponible'
+  };
+  return labels[type] || 'No disponible';
+}
+
+function renderNetworkStatus(status) {
+  if (!manualControlsActive) {
+    airplaneModeEnabled = !status.connected;
+    wifiEnabled = status.connected && status.connectionType !== 'cellular';
+    renderConnectivityControls();
+  }
+  networkState.classList.toggle('is-online', status.connected);
+  networkState.classList.toggle('is-offline', !status.connected);
+  networkStateLabel.textContent = status.connected ? 'En línea' : 'Sin conexión';
+  networkTypeLabel.textContent = formatNetworkType(status.connectionType);
+  networkDetail.textContent = status.connected
+    ? 'La conexión está activa. Los datos pendientes se envían automáticamente.'
+    : 'Sin internet. Guarda tus datos aquí; se sincronizarán cuando vuelva la conexión.';
+  if (!status.connected) {
+    wifiStatusLabel.textContent = 'Sin conexión con la red Wi-Fi de la computadora.';
+  } else if (wifiStatusLabel.textContent.startsWith('Sin conexión con')) {
+    wifiStatusLabel.textContent = 'Pulsa Comprobar para verificar la red local.';
+  }
+
+  document.querySelectorAll('.status > span:nth-child(2)').forEach(statusSlot => {
+    const networkLabel = document.createElement('span');
+    networkLabel.className = 'status-network-label';
+    networkLabel.textContent = '5G · ▰';
+    const wifiButton = document.createElement('button');
+    wifiButton.type = 'button';
+    wifiButton.className = 'status-wifi-button';
+    wifiButton.dataset.go = 'offline';
+    wifiButton.setAttribute('aria-label', wifiEnabled ? 'Desactivar Wi-Fi de demostración' : 'Activar Wi-Fi de demostración');
+    const icon = document.createElement('ion-icon');
+    icon.name = airplaneModeEnabled ? 'airplane-outline' : 'wifi-outline';
+    icon.setAttribute('aria-hidden', 'true');
+    wifiButton.append(icon);
+    statusSlot.replaceChildren(networkLabel, wifiButton);
+  });
+}
+
+async function checkComputerWifi() {
+  const endpoint = window.CARNEST_WIFI_STATUS_ENDPOINT;
+  if (!endpoint) {
+    wifiStatusLabel.textContent = 'No se configuró la verificación de la red Wi-Fi.';
+    return;
+  }
+  if (!networkService.getStatus().connected) {
+    wifiStatusLabel.textContent = 'Sin conexión con la red Wi-Fi de la computadora.';
+    return;
+  }
+
+  const button = document.getElementById('check-wifi-button');
+  button.disabled = true;
+  wifiStatusLabel.textContent = 'Comprobando conexión con la computadora…';
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 5000);
+  try {
+    const response = await fetch(endpoint, { signal: controller.signal, cache: 'no-store' });
+    if (!response.ok) throw new Error(`La verificación respondió HTTP ${response.status}.`);
+    const result = await response.json();
+    if (!result.wifiInterfaceAvailable) {
+      wifiStatusLabel.textContent = 'La computadora no reporta una conexión Wi-Fi activa.';
+    } else if (result.sameWifiNetwork === true) {
+      const interfaceName = typeof result.interfaceName === 'string' && result.interfaceName
+        ? result.interfaceName
+        : 'Wi-Fi';
+      wifiStatusLabel.textContent = `Conectado a la red local de la computadora por Wi-Fi (${interfaceName}, ${result.serverIp}).`;
+    } else {
+      wifiStatusLabel.textContent = `No está en la misma red Wi-Fi. Conecta el dispositivo a la red de la computadora (${result.serverIp}).`;
+    }
+  } catch (error) {
+    console.error('No se pudo comprobar la red Wi-Fi de la computadora.', error);
+    wifiStatusLabel.textContent = 'No se pudo verificar. Comprueba que la API de CarNest esté encendida.';
+  } finally {
+    window.clearTimeout(timeoutId);
+    button.disabled = false;
+  }
+}
+
+async function renderOfflineRecords() {
+  const records = await offlineStorage.getRecords();
+  const pending = records.filter(record => record.status === 'pending').length;
+  offlinePendingCount.textContent = String(pending);
+  offlineRecordCount.textContent = `${records.length} ${records.length === 1 ? 'registro' : 'registros'}`;
+  offlineRecordsEmpty.hidden = records.length > 0;
+  offlineRecordsList.replaceChildren(...records.map(record => {
+    const item = document.createElement('li');
+    item.className = 'offline-record';
+    item.dataset.recordId = record.id;
+    item.tabIndex = 0;
+    item.setAttribute('aria-label', `${record.content}. Desliza a la derecha para eliminar o a la izquierda para editar.`);
+    const card = document.createElement('div');
+    card.className = 'offline-record-card';
+    const content = document.createElement('p');
+    content.className = 'offline-record-content';
+    content.textContent = record.content;
+    const details = document.createElement('div');
+    details.className = 'offline-record-metadata';
+    const created = document.createElement('time');
+    created.dateTime = record.createdAt;
+    created.textContent = new Date(record.createdAt).toLocaleString('es');
+    const status = document.createElement('span');
+    const isSyncing = syncingRecordIds.has(record.id);
+    status.className = `offline-record-status ${isSyncing ? 'is-syncing' : record.status === 'synced' ? 'is-synced' : 'is-pending'}`;
+    status.textContent = isSyncing ? 'Sincronizando…' : record.status === 'synced' ? 'Sincronizado' : 'Pendiente';
+    details.append(created, status);
+    card.append(content, details);
+    const editForm = document.createElement('form');
+    editForm.className = 'offline-record-edit-form';
+    const editInput = document.createElement('textarea');
+    editInput.className = 'offline-record-edit-input';
+    editInput.value = record.content;
+    editInput.maxLength = 1000;
+    editInput.rows = 2;
+    editInput.required = true;
+    editInput.setAttribute('aria-label', 'Editar información guardada');
+    const updateButton = document.createElement('button');
+    updateButton.className = 'offline-record-update';
+    updateButton.type = 'submit';
+    updateButton.innerHTML = '<ion-icon name="sync-outline" aria-hidden="true"></ion-icon><span>Actualizar datos</span>';
+    const cancelButton = document.createElement('button');
+    cancelButton.className = 'offline-record-cancel';
+    cancelButton.type = 'button';
+    cancelButton.textContent = 'Cancelar';
+    editForm.append(editInput, updateButton, cancelButton);
+    card.append(editForm);
+    const deleteButton = document.createElement('button');
+    deleteButton.className = 'offline-record-delete';
+    deleteButton.type = 'button';
+    deleteButton.tabIndex = -1;
+    deleteButton.setAttribute('aria-label', `Eliminar datos: ${record.content}`);
+    deleteButton.innerHTML = '<ion-icon name="trash-outline" aria-hidden="true"></ion-icon><span>Eliminar datos</span>';
+    const editButton = document.createElement('button');
+    editButton.className = 'offline-record-edit';
+    editButton.type = 'button';
+    editButton.tabIndex = -1;
+    editButton.setAttribute('aria-label', `Editar datos: ${record.content}`);
+    editButton.innerHTML = '<ion-icon name="create-outline" aria-hidden="true"></ion-icon><span class="swipe-edit-label">Editar datos</span><span class="swipe-update-label">Actualizar datos</span>';
+    item.append(deleteButton, editButton, card);
+
+    editButton.addEventListener('click', () => {
+      item.classList.remove('is-delete-revealed', 'is-edit-revealed', 'is-manage-revealed');
+      item.classList.add('is-editing');
+      editInput.focus();
+    });
+    cancelButton.addEventListener('click', () => renderOfflineRecords().catch(error => {
+      console.error('No se pudo cerrar la edición del dato.', error);
+    }));
+    editForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      updateButton.disabled = true;
+      try {
+        const updated = await offlineStorage.updateRecord(record.id, editInput.value);
+        const connected = networkService.getStatus().connected;
+        syncFeedback.classList.remove('is-syncing');
+        syncFeedback.textContent = updated.status !== 'pending'
+          ? 'El dato no tenía cambios.'
+          : connected
+            ? 'Cambios guardados en este dispositivo. Datos guardándose…'
+            : 'Estás sin conexión, tus datos se guardarán localmente';
+        await renderOfflineRecords();
+        if (updated.status === 'pending' && connected) syncService.startAutomaticSync();
+      } catch (error) {
+        console.error('No se pudo actualizar el dato guardado.', error);
+        syncFeedback.textContent = error instanceof Error ? error.message : 'No se pudo actualizar el dato.';
+        updateButton.disabled = false;
+      }
+    });
+    return item;
+  }));
+}
+
+function setRecordAction(item, action) {
+  const deleting = action === 'delete';
+  const managing = action === 'manage';
+  const editing = action === 'edit';
+  const recordContent = item.querySelector('.offline-record-content').textContent;
+  item.classList.toggle('is-delete-revealed', deleting);
+  item.classList.toggle('is-edit-revealed', editing);
+  item.classList.toggle('is-manage-revealed', managing);
+  item.querySelector('.offline-record-delete').tabIndex = deleting || managing ? 0 : -1;
+  const editButton = item.querySelector('.offline-record-edit');
+  editButton.tabIndex = managing || editing ? 0 : -1;
+  editButton.setAttribute('aria-label', `${managing ? 'Actualizar' : 'Editar'} datos: ${recordContent}`);
+}
+
+let recordSwipeStart = null;
+offlineRecordsList.addEventListener('pointerdown', event => {
+  const item = event.target.closest('.offline-record');
+  if (!item || event.target.closest('.offline-record-delete, .offline-record-edit, .offline-record-edit-form')) return;
+  recordSwipeStart = { item, pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+  item.setPointerCapture(event.pointerId);
+});
+offlineRecordsList.addEventListener('pointerup', event => {
+  if (!recordSwipeStart || recordSwipeStart.pointerId !== event.pointerId) return;
+  const { item, x, y } = recordSwipeStart;
+  recordSwipeStart = null;
+  const deltaX = event.clientX - x;
+  const deltaY = event.clientY - y;
+  if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+  setRecordAction(item, deltaX > 0 ? 'delete' : 'manage');
+});
+offlineRecordsList.addEventListener('pointercancel', () => {
+  recordSwipeStart = null;
+});
+offlineRecordsList.addEventListener('keydown', event => {
+  const item = event.target.closest('.offline-record');
+  if (!item || event.target.closest('.offline-record-delete, .offline-record-edit, .offline-record-edit-form')) return;
+  if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    setRecordAction(item, 'delete');
+  } else if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    setRecordAction(item, 'manage');
+  } else if (event.key === 'Escape') {
+    setRecordAction(item, null);
+  }
+});
+offlineRecordsList.addEventListener('click', async event => {
+  const deleteButton = event.target.closest('.offline-record-delete');
+  if (!deleteButton) return;
+  const item = deleteButton.closest('.offline-record');
+  deleteButton.disabled = true;
+  try {
+    await offlineStorage.deleteRecord(item.dataset.recordId);
+    syncFeedback.textContent = 'Dato eliminado de este dispositivo.';
+    await renderOfflineRecords();
+  } catch (error) {
+    console.error('No se pudo eliminar el dato guardado.', error);
+    syncFeedback.textContent = error instanceof Error ? error.message : 'No se pudo eliminar el dato.';
+    deleteButton.disabled = false;
+  }
+});
+offlineRecordsList.addEventListener('click', event => {
+  if (event.target.closest('.offline-record-edit')) return;
+  const item = event.target.closest('.offline-record');
+  if (item && !event.target.closest('.offline-record-delete, .offline-record-edit-form')) {
+    setRecordAction(item, null);
+  }
+});
+
+const networkService = window.carnestNetworkService;
+let airplaneModeEnabled = false;
+let manualControlsActive = false;
+let wifiEnabled = networkService.getStatus().connected &&
+  networkService.getStatus().connectionType !== 'cellular';
+const offlineStorage = window.carnestOfflineStorage;
+const syncService = new window.carnestSyncService(
+  networkService,
+  offlineStorage,
+  (message, detail) => {
+    if (detail && detail.type === 'record-sync-start') {
+      syncingRecordIds.add(detail.id);
+      syncFeedback.classList.add('is-syncing');
+      syncFeedback.textContent = 'Datos guardándose…';
+    }
+    if (detail && (detail.type === 'record-sync-complete' || detail.type === 'record-sync-fail')) {
+      syncingRecordIds.delete(detail.id);
+      syncFeedback.classList.remove('is-syncing');
+      syncFeedback.textContent = message;
+    } else if (!detail || detail.type !== 'record-sync-start') {
+      syncFeedback.classList.remove('is-syncing');
+      syncFeedback.textContent = message;
+    }
+    renderOfflineRecords().catch(error => {
+      console.error('No se pudo actualizar la lista de datos guardados.', error);
+    });
+  }
+);
+
+syncService.setSender(async record => {
+  const endpoint = window.CARNEST_SYNC_ENDPOINT;
+  if (!endpoint) throw new Error('No se configuró la dirección de la API de sincronización.');
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: record.id,
+        content: record.content,
+        createdAt: record.createdAt
+      }),
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error(`La API respondió con el estado HTTP ${response.status}.`);
+    const confirmation = await response.json();
+    return confirmation.accepted === true && confirmation.id === record.id;
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
+});
+
+function renderConnectivityControls() {
+  airplaneToggleButton.setAttribute('aria-pressed', String(airplaneModeEnabled));
+  airplaneToggleButton.querySelector('span').textContent = airplaneModeEnabled
+    ? 'Desactivar modo avión'
+    : 'Activar modo avión';
+  airplaneToggleButton.querySelector('ion-icon').name = 'airplane-outline';
+  wifiToggleButton.setAttribute('aria-pressed', String(wifiEnabled));
+  wifiToggleButton.querySelector('span').textContent = wifiEnabled
+    ? 'Desactivar Wi-Fi'
+    : 'Activar Wi-Fi';
+  wifiToggleButton.querySelector('ion-icon').name = 'wifi-outline';
+}
+
+function applySimulatedConnectivity() {
+  const connected = !airplaneModeEnabled && wifiEnabled;
+  manualControlsActive = true;
+  networkService.setSimulatedStatus(connected, connected ? 'wifi' : 'none');
+  renderConnectivityControls();
+  if (!connected) {
+    wifiStatusLabel.textContent = 'Sin conexión con la red Wi-Fi de la computadora.';
+    syncFeedback.textContent = airplaneModeEnabled
+      ? 'Modo avión simulado. Los datos se guardan y quedan pendientes.'
+      : 'Wi-Fi desactivado. Los datos se guardan y quedan pendientes.';
+  }
+}
+
+function toggleWifiMode() {
+  wifiEnabled = !wifiEnabled;
+  if (wifiEnabled) airplaneModeEnabled = false;
+  applySimulatedConnectivity();
+  if (wifiEnabled) {
+    syncFeedback.textContent = 'Wi-Fi activado. Sincronizando datos pendientes…';
+    checkComputerWifi();
+  }
+}
+
+airplaneToggleButton.addEventListener('click', () => {
+  airplaneModeEnabled = !airplaneModeEnabled;
+  if (airplaneModeEnabled) wifiEnabled = false;
+  applySimulatedConnectivity();
+  if (!airplaneModeEnabled) {
+    syncFeedback.textContent = 'Modo avión desactivado. Activa Wi-Fi para sincronizar los datos.';
+  }
+});
+wifiToggleButton.addEventListener('click', toggleWifiMode);
+document.getElementById('check-wifi-button').addEventListener('click', checkComputerWifi);
+renderConnectivityControls();
+offlineEntryForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  saveOfflineButton.disabled = true;
+  try {
+    await offlineStorage.saveRecord(offlineEntryInput.value);
+    offlineEntryInput.value = '';
+    const connected = networkService.getStatus().connected;
+    syncFeedback.classList.remove('is-syncing');
+    syncFeedback.textContent = connected
+      ? 'Dato guardado en este dispositivo. Datos guardándose…'
+      : 'Estás sin conexión, tus datos se guardarán localmente';
+    await renderOfflineRecords();
+    if (connected) syncService.startAutomaticSync();
+  } catch (error) {
+    console.error('No se pudo guardar la información localmente.', error);
+    syncFeedback.textContent = error instanceof Error ? error.message : 'No se pudo guardar el dato.';
+  } finally {
+    saveOfflineButton.disabled = false;
+  }
+});
+
+networkService.initialize();
+networkService.addListener(renderNetworkStatus);
+offlineStorage.initialize()
+  .then(async () => {
+    await renderOfflineRecords();
+    syncService.initialize();
+  })
+  .catch(error => {
+    console.error('No se pudo inicializar el modo offline.', error);
+    syncFeedback.textContent = 'No se pudo inicializar el almacenamiento local.';
+    saveOfflineButton.disabled = true;
+  });

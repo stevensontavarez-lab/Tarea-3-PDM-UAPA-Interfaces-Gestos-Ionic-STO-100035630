@@ -1,2 +1,11 @@
 .DS_Store
 Thumbs.db
+node_modules/
+dist/
+.gradle/
+local.properties
+.idea/
+sync-api/bin/
+sync-api/obj/
+sync-api/data/
+data/
