@@ -15,13 +15,17 @@
   "dependencies": {
     "@capacitor/android": "^9.0.0",
     "@capacitor/core": "^9.0.0",
+    "@capacitor/geolocation": "^9.0.0",
     "@capacitor/network": "^9.0.0",
     "@ionic/core": "8.7.6",
     "@ionic/storage": "^4.0.0",
-    "ionicons": "7.4.0"
+    "ionicons": "8.1.1",
+    "leaflet": "^1.9.4"
   },
   "devDependencies": {
     "@capacitor/cli": "^9.0.0",
+    "@types/leaflet": "^1.9.23",
+    "typescript": "^7.0.2",
     "vite": "^7.0.0"
   }
 }

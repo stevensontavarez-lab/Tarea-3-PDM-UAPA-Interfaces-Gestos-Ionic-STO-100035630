@@ -1,9 +1,17 @@
 (function () {
   if (window.location.protocol !== 'file:') return;
 
-  const assetVersion = '20261202-2229';
+  const projectHeading = document.querySelector('.project-heading');
+  if (projectHeading) {
+    const notice = document.createElement('p');
+    notice.className = 'project-meta';
+    notice.textContent =
+      'Para ver el mapa, el GPS y los sensores, abre abrir-carnest-chrome.cmd; no abras index.html directamente.';
+    projectHeading.append(notice);
+  }
+
+  const assetVersion = '20261216-2257';
   const ionicLoader = 'https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/dist/ionic/ionic.esm.js';
-  const iconsLoader = 'https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.esm.js';
   const storageLoader = 'https://cdn.jsdelivr.net/npm/@ionic/storage@4.0.0/+esm';
   const stylesheets = [
     'https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/css/ionic.bundle.css',
@@ -14,12 +22,30 @@
     'detector_red/network.service.js',
     'modo_offline/offline-storage.service.js',
     'modo_offline/sync.service.js',
-    'app.js'
+    'app.js',
+    'connectivity-feature.js'
   ];
 
   Promise.all(stylesheets.map(loadStylesheet))
     .then(() => loadModule(ionicLoader))
-    .then(() => loadModule(iconsLoader))
+    .then(async () => {
+      const [ionicons, icons] = await Promise.all([
+        import('https://cdn.jsdelivr.net/npm/ionicons@8.1.1/dist/esm/index.js'),
+        import('https://cdn.jsdelivr.net/npm/ionicons@8.1.1/icons/index.mjs')
+      ]);
+      const names = [
+        'addOutline', 'airplaneOutline', 'appsOutline', 'bagAddOutline', 'bluetoothOutline',
+        'carSportOutline', 'cartOutline',
+        'checkmarkDoneOutline', 'checkmarkOutline', 'chevronBackOutline',
+        'chevronForwardOutline', 'cloudOfflineOutline', 'createOutline',
+        'documentTextOutline', 'eyeOutline', 'heart', 'heartOutline',
+        'informationCircleOutline', 'personCircleOutline', 'personOutline',
+        'pulseOutline', 'radioOutline', 'receiptOutline', 'refreshOutline',
+        'scanOutline', 'searchOutline', 'shieldCheckmarkOutline', 'syncOutline',
+        'trashOutline', 'wifiOutline'
+      ];
+      ionicons.addIcons(Object.fromEntries(names.map(name => [name, icons[name]])));
+    })
     .then(async () => {
       const { Storage } = await import(storageLoader);
       const storage = new Storage();

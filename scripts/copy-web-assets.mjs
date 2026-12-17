@@ -7,6 +7,12 @@ const outputDirectory = resolve(projectRoot, 'dist');
 
 await mkdir(outputDirectory, { recursive: true });
 
+await cp(
+  resolve(projectRoot, 'connectivity-feature.js'),
+  resolve(outputDirectory, 'connectivity-feature.js'),
+  { force: true }
+);
+
 for (const directory of ['assets']) {
   await cp(
     resolve(projectRoot, directory),

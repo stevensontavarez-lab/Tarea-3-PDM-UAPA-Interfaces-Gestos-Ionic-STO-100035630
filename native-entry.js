@@ -1,17 +1,21 @@
 if (window.location.protocol !== 'file:') {
-  const [capacitor, networkPlugin, storageModule, ionicLoader, iconLoader] = await Promise.all([
+  const [capacitor, networkPlugin, storageModule] = await Promise.all([
     import('@capacitor/core'),
     import('@capacitor/network'),
-    import('@ionic/storage'),
-    import('@ionic/core/loader'),
-    import('ionicons/dist/esm/loader.js')
+    import('@ionic/storage')
   ]);
-  await Promise.all([
-    ionicLoader.defineCustomElements(window),
-    iconLoader.defineCustomElements(window)
-  ]);
+  await import('./register-icons.js');
+  if (import.meta.env.DEV) {
+    await loadIonicDevElements();
+  } else {
+    const ionicLoader = await import('@ionic/core/loader');
+    await ionicLoader.defineCustomElements(window);
+  }
   await import('@ionic/core/css/ionic.bundle.css');
   document.documentElement.classList.add('ionic-ready');
+  window.carnestNativeConnectivity = capacitor.Capacitor.isNativePlatform()
+    ? capacitor.registerPlugin('CarNestConnectivity')
+    : null;
 
   const storage = new storageModule.Storage();
   await storage.create();
@@ -25,4 +29,29 @@ if (window.location.protocol !== 'file:') {
   await import('./modo_offline/offline-storage.service.js');
   await import('./modo_offline/sync.service.js');
   await import('./app.js');
+  await import('./location-sensors.js');
+  await new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'connectivity-feature.js';
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('No se pudo cargar el módulo de conectividad.'));
+    document.body.append(script);
+  });
+
+  if (new URLSearchParams(window.location.search).get('screen') === 'location') {
+    const locationLink = document.querySelector('.menu-link[data-go="location"]');
+    if (!locationLink) throw new Error('No se encontró el acceso a Geolocalización y Sensores.');
+    locationLink.click();
+  }
+}
+
+function loadIonicDevElements() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = 'https://cdn.jsdelivr.net/npm/@ionic/core@8.7.6/dist/ionic/ionic.esm.js';
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('No se pudieron cargar los componentes de Ionic para desarrollo.'));
+    document.head.append(script);
+  });
 }

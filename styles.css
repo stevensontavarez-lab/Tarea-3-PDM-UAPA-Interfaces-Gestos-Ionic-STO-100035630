@@ -1,17 +1,17 @@
 ﻿/* CarNest · estilos del prototipo web */
 :root {
   color-scheme: dark;
-  --bg: #060b14;
-  --panel: #101b2c;
-  --panel-deep: #0c1523;
-  --line: #25344a;
+  --bg: #030916;
+  --panel: #08182e;
+  --panel-deep: #040d1d;
+  --line: #174579;
   --white: #f5f8ff;
   --muted: #a8b7cc;
-  --blue: #246bfd;
-  --blue-light: #78acff;
+  --blue: #087bff;
+  --blue-light: #16aeff;
   --page-gradient:
-    radial-gradient(ellipse 66% 64% at 82% 78%, #0757e8 0%, rgba(5, 53, 137, .82) 37%, transparent 100%),
-    linear-gradient(140deg, #082755 0%, #030a18 49%, #01050c 100%);
+    radial-gradient(ellipse 66% 64% at 82% 78%, #0757e8 0%, rgba(5, 53, 137, .72) 37%, transparent 100%),
+    linear-gradient(140deg, #062451 0%, #030a18 49%, #01050c 100%);
   --green: #71e1ba;
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -50,10 +50,10 @@ h1 { font-size: 28px; line-height: 1.39; letter-spacing: -.8px; font-weight: 750
 }
 .hero-photo { height: 151px; border-radius: 16px; margin: 7px 0 12px; }
 .hero-photo.has-image, .vehicle-photo.has-image,
-.hero-photo.signup-photo, .vehicle-photo { background-image: linear-gradient(#06101a22,#06101a22), url("assets/carnest-car.svg"); }
-.vehicle-photo-suv { background-image: linear-gradient(#06101a22,#06101a22), url("assets/carnest-suv.svg"); }
-.vehicle-photo-sport { background-image: linear-gradient(#06101a22,#06101a22), url("assets/carnest-sport.svg"); }
-.vehicle-photo-crossover { background-image: linear-gradient(#06101a22,#06101a22), url("assets/carnest-crossover.svg"); }
+.hero-photo.signup-photo, .vehicle-photo { background-image: linear-gradient(#06101a22,#06101a22), url("assets/car-bmw-m4.jpg"); }
+.vehicle-photo-suv { background-image: linear-gradient(#06101a22,#06101a22), url("assets/car-volvo-xc60.jpg"); }
+.vehicle-photo-sport { background-image: linear-gradient(#06101a22,#06101a22), url("assets/car-porsche-911.jpg"); }
+.vehicle-photo-crossover { background-image: linear-gradient(#06101a22,#06101a22), url("assets/car-audi-q5.jpg"); }
 .signup-screen h1 { font-size: 28px; line-height: 1.39; }
 .intro { font-size: 13px; margin: 8px 0 16px; }
 .signup-form { display: flex; flex-direction: column; }
@@ -672,6 +672,118 @@ ion-action-sheet { --button-color: var(--white); --backdrop-opacity: .68; }
   }
   .phone-frame > .app-shell { min-height: 100dvh; }
 }
+
+  :root {
+    --line: #12519a;
+    --blue: #087bff;
+    --blue-light: #16aeff;
+    --panel: #071a34;
+    --panel-deep: #030b1a;
+  }
+  html, body {
+    background:
+      radial-gradient(ellipse 45% 28% at 50% 12%, #06458c66, transparent 75%),
+      var(--page-gradient);
+  }
+  .app-shell {
+    background: linear-gradient(160deg, #06152b 0%, #020713 70%);
+    border-color: #0a6ad0;
+    box-shadow: 0 0 0 1px #13aaff35, 0 0 28px #007bff45, 0 24px 80px #000b;
+  }
+  .screen,
+  ion-content.screen {
+    background: linear-gradient(165deg, #04152d 0%, #020916 46%, #030a18 100%);
+  }
+  .phone-frame {
+    border-color: #087bff;
+    background: #020611;
+    box-shadow: inset 0 0 0 1px #19aaff24, 0 0 0 2px #071a36,
+      0 0 0 3px #087bff8c, 0 0 25px #087bff55, 0 24px 80px #000b;
+  }
+  .vehicle-card,
+  .confidence-card,
+  .trust-strip,
+  .spec-grid > div,
+  .selected-vehicle,
+  .contact-card,
+  .breakdown,
+  .receipt,
+  .next-steps,
+  .connectivity-card,
+  .offline-data-card,
+  .cart-summary,
+  .cart-row,
+  .order-row,
+  .favorites-card,
+  .profile-card,
+  .profile-links,
+  .order-vehicle-card,
+  .order-receipt {
+    border: 1px solid #1279d866;
+    box-shadow: inset 0 0 16px #0575e612, 0 0 15px #0575e618;
+  }
+  .primary-btn,
+  .small-primary,
+  .confirm-btn,
+  .return-btn {
+    background: linear-gradient(115deg, #006bff, #0ba8ff);
+    box-shadow: 0 0 18px #0788ff55, inset 0 1px #ffffff38;
+  }
+  .order-button,
+  .cart-add-button,
+  .carousel-arrow,
+  .back-btn,
+  .header-cart,
+  .menu-trigger {
+    border-color: #1687e688;
+    background-color: #071b36;
+    box-shadow: inset 0 0 12px #0575e61a, 0 0 10px #087bff17;
+  }
+  .status-wifi-indicator,
+  .status-wifi-indicator .connection-icon { color: var(--blue-light); }
+  .status-wifi-indicator .connection-icon { filter: drop-shadow(0 0 4px #009dff99); }
+  .status-bluetooth-indicator,
+  .status-bluetooth-indicator .connection-icon { color: var(--green); }
+  .status-bluetooth-indicator .connection-icon { filter: drop-shadow(0 0 4px #71e1ba99); }
+  .connection-toggle {
+    border-color: #14528e;
+    background: linear-gradient(150deg, #0a2242, #06142a);
+  }
+  .connection-toggle[aria-pressed="true"],
+  .wifi-toggle[aria-pressed="true"] {
+    border-color: #0b9fff;
+    background: #06366b;
+    color: #d7f2ff;
+    box-shadow: 0 0 14px #087bff55, inset 0 0 12px #078bff2a;
+  }
+  .signup-form input:not([type=checkbox]),
+  .order-form > input,
+  .order-form textarea,
+  .offline-entry-form textarea {
+    border-color: #174579;
+    background: #071a34;
+    box-shadow: inset 0 0 12px #020916;
+  }
+  .signup-form input:focus,
+  .order-form > input:focus,
+  .order-form textarea:focus,
+  .offline-entry-form textarea:focus {
+    border-color: #16aeff;
+    box-shadow: 0 0 0 3px #16aeff24, 0 0 14px #087bff38;
+  }
+  .carousel-dot.active { background: #16aeff; box-shadow: 0 0 10px #16aeffb3; }
+  .nav-item.selected,
+  .eyebrow,
+  .favorites-footnote ion-icon,
+  .offline-section-title ion-icon,
+  .favorite-item ion-label .favorite-price,
+  .cart-summary > div strong,
+  .order-vehicle-card strong { color: #16aeff; }
+  .project-kicker {
+    border-color: #1687ff;
+    background: linear-gradient(110deg, #075de1, #078fff);
+    box-shadow: 0 0 18px #087bff55;
+  }
 @media (max-width: 420px) and (max-height: 700px) {
   ion-content.screen { min-height: 100dvh; }
   .catalog-screen { padding-bottom: 76px; }
@@ -778,21 +890,553 @@ ion-action-sheet { --button-color: var(--white); --backdrop-opacity: .68; }
 .status { gap: 8px; }
 .status > span:last-child { display: flex; align-items: center; gap: 8px; }
 .status-network-label { color: var(--blue-light); font-size: 10px; }
-.status-wifi-button {
+.status-wifi-indicator {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  min-height: 25px;
-  padding: 2px 7px;
-  border: 1px solid #78acff66;
-  border-radius: 9px;
-  background: #183259;
+  justify-content: center;
+  width: 14px;
+  height: 18px;
   color: var(--blue-light);
+}
+.status-wifi-indicator .connection-icon { width: 14px; height: 14px; color: var(--blue-light); }
+.status-bluetooth-indicator { display: inline-flex; align-items: center; color: var(--green); }
+.status-bluetooth-indicator .connection-icon { width: 14px; height: 14px; color: var(--green); }
+.status-wifi-direct-indicator { display: inline-flex; align-items: center; color: var(--blue-light); }
+.status-wifi-direct-indicator .connection-icon { width: 14px; height: 14px; color: var(--blue-light); }
+ion-content.offline-screen { --background: var(--bg); --color: var(--white); }
+ion-content.location-screen { --background: var(--bg); --color: var(--white); padding-bottom: 44px; }
+.location-screen .screen-header { margin-bottom: 5px; }
+.location-screen .screen-header h2 { font-size: 14px; }
+.location-card, .map-card, .sensors-card {
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid #1a4c78;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(12, 38, 72, .96), rgba(5, 18, 40, .98));
+  box-shadow: 0 12px 32px rgba(1, 8, 22, .28);
+}
+.location-title { margin: 0 0 3px; font-size: 19px; line-height: 1.2; color: #f7fbff; text-align: center; }
+.location-status, .vehicle-distance {
+  margin: 7px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.location-status { white-space: pre-line; }
+.location-status.is-error, .map-card .is-error { color: #ff9b9b; }
+.location-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.location-action {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0b1422;
+  color: var(--white);
   font-size: 10px;
+  font-weight: 600;
+}
+.location-action.primary { border-color: var(--blue); background: var(--blue); }
+.location-action:disabled { cursor: default; opacity: .48; }
+.location-action ion-icon { font-size: 17px; }
+.tracking-actions { margin-top: 8px; }
+.location-grid, .sensor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 11px;
+}
+.location-grid div, .sensor-grid div {
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #123f66;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(8, 28, 55, .96), rgba(5, 20, 42, .96));
+}
+.location-grid span, .sensor-grid span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+.location-grid strong, .sensor-grid strong {
+  display: block;
+  overflow: hidden;
+  color: #70d2ff;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.location-grid #speed-value.value-updated { animation: gps-value-pulse .45s ease-out; }
+@keyframes gps-value-pulse {
+  0% { color: #fff; text-shadow: 0 0 12px #16aeff; }
+  100% { color: #70d2ff; text-shadow: none; }
+}
+.vehicle-distance {
+  margin: 10px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  color: var(--green);
+}
+.map-card .offline-section-heading { margin-bottom: 10px; }
+.map-card #map-network-status { color: var(--green); font-size: 9px; }
+.location-map {
+  width: 100%;
+  height: 300px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #06162b;
+}
+.map-shell {
+  width: 100%;
+  height: clamp(270px, 78vw, 310px);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid #14518f;
+  border-radius: 12px;
+  background: #06162b;
+}
+.map-shell .location-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: #06162b;
+}
+.map-gps-button {
+  position: absolute;
+  z-index: 1250;
+  right: 9px;
+  bottom: 28px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #16aeff;
+  border-radius: 50%;
+  background: rgba(4, 25, 52, .96);
+  box-shadow: 0 0 14px #087bff66, 0 5px 16px #0008;
+  color: #8adfff;
+}
+.map-gps-button:active { transform: scale(.96); }
+.map-gps-button ion-icon { font-size: 17px; }
+.map-gps-button.is-located {
+  border-color: #b7f1ff;
+  background: linear-gradient(145deg, #087bff, #0756c7);
+  box-shadow: 0 0 0 3px #087bff44, 0 0 18px #16aeffbb, 0 5px 16px #0008;
+  color: #fff;
+}
+.map-gps-button.is-located ion-icon { filter: drop-shadow(0 0 4px #fff); }
+.map-gps-button span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.map-hud {
+  position: absolute;
+  z-index: 1200;
+  top: 9px;
+  left: 9px;
+  right: auto;
+  max-width: calc(100% - 18px);
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid #087bff;
+  border-radius: 999px;
+  background: rgba(4, 22, 48, .94);
+  color: #8adfff;
+  font-size: 8px;
+  font-weight: 700;
+  backdrop-filter: blur(5px);
+  pointer-events: none;
+}
+.map-hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffcb78;
+  box-shadow: 0 0 10px #ffcb78;
+}
+.map-hud-dot.is-live {
+  background: #71e1ba;
+  box-shadow: 0 0 10px #71e1ba;
+  animation: gps-live-pulse 1.6s ease-in-out infinite;
+}
+@keyframes gps-live-pulse {
+  50% { opacity: .45; transform: scale(.8); }
+}
+.map-hud-status {
+  margin-left: auto;
+  color: #79e1b5;
+  text-transform: uppercase;
+  font-size: 7px;
+}
+.location-map .leaflet-tile {
+  filter: grayscale(.65) invert(.84) hue-rotate(118deg) saturate(.85) brightness(.66) contrast(.94);
+}
+.map-location-readout {
+  margin-top: 9px;
+  padding: 10px;
+  border: 1px solid #14518f;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0d2744, #081a30);
+}
+.map-location-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.map-location-values div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  padding: 7px;
+  border: 1px solid #1b3857;
+  border-radius: 7px;
+  background: #07172a;
+}
+.map-location-values span { color: #89a0b7; font-size: 8px; }
+.map-location-values strong {
+  overflow: hidden;
+  color: #eaf5ff;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.map-location-readout-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.map-location-readout-heading strong { color: #8adfff; font-size: 9px; letter-spacing: .08em; }
+.map-location-readout-heading span { color: #8fa9c1; font-size: 8px; }
+.poi-toolbar { display: flex; flex-direction: column; gap: 3px; margin-top: 9px; }
+.poi-privacy-note {
+  margin: 6px 0 0;
+  color: #849ab2;
+  font-size: 8px;
+  line-height: 1.4;
+}
+.poi-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow: visible;
+  padding: 1px 0 5px;
+}
+.poi-filter {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid #284361;
+  border-radius: 999px;
+  background: #101f35;
+  color: #b7c8dc;
+  font-size: 8px;
+}
+.poi-filter[aria-pressed="false"] { opacity: .7; }
+.poi-filter[aria-pressed="true"] { border-color: #168ce7; background: #102a49; box-shadow: 0 0 10px #087bff22; }
+.poi-filter:disabled { cursor: wait; }
+.poi-filter:disabled { cursor: wait; }
+.poi-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; }
+.poi-dot.health { background: #ff626d; }
+.poi-dot.education { background: #20c9e8; }
+.poi-dot.food { background: #ffb638; }
+.poi-dot.park { background: #37cd82; }
+.poi-dot.shop { background: #be72fa; }
+.poi-map-marker {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(255,255,255,.92);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.24), 0 0 15px currentColor;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  text-shadow: 0 1px 2px #000;
+}
+.poi-map-marker.health { background: #ee5964; }
+.poi-map-marker.education { background: #10aeca; }
+.poi-map-marker.food { background: #df9416; }
+.poi-map-marker.park { background: #21aa65; }
+.poi-map-marker.shop { background: #9554cb; }
+.poi-map-marker.is-nearest {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #ffffff38, 0 0 18px currentColor;
+}
+.poi-map-marker.is-simulated { border-style: dashed; }
+.user-location-marker { display: grid; place-items: center; border: 0; background: transparent; }
+.user-location-pulse {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  display: block;
+  border: 2px solid #e8ffff;
+  border-radius: 50%;
+  background: #087bff;
+  box-shadow: 0 0 0 3px #087bff55, 0 0 16px #16aeff;
+}
+.user-location-pulse::before {
+  position: absolute;
+  inset: -8px;
+  border: 1px solid #5abaff99;
+  border-radius: 50%;
+  animation: user-location-wave 2s ease-out infinite;
+  content: "";
+}
+.user-location-pulse i {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: white;
+}
+@keyframes user-location-wave {
+  0% { opacity: .8; transform: scale(.65); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+.location-map path.track-line {
+  stroke-dasharray: 9 10;
+  animation: route-dash 1.2s linear infinite;
+}
+@keyframes route-dash { to { stroke-dashoffset: -38; } }
+.location-map path.search-radius {
+  stroke-dasharray: 7 8;
+  animation: route-dash 2.4s linear infinite;
+}
+.location-map path.accuracy-radius { stroke-dasharray: 2 6; }
+.location-map .leaflet-control-attribution {
+  background: rgba(3, 12, 27, .8);
+  color: #9eb3c9;
+  font-size: 8px;
+}
+.location-map .leaflet-control-attribution a { color: #70d2ff; }
+.location-map .leaflet-control-zoom a {
+  border-color: #1a5d82;
+  background: #08182e;
+  color: #70d2ff;
+}
+.location-map .leaflet-popup-content-wrapper,
+.location-map .leaflet-popup-tip {
+  border: 1px solid #23634f;
+  background: #0c1a2e;
+  color: #f5f8ff;
+}
+.poi-popup { min-width: 115px; display: grid; gap: 4px; }
+.poi-popup strong { font-size: 12px; }
+.poi-popup span, .poi-popup small { color: #9db4ca; font-size: 10px; }
+.poi-popup span { color: #70d2ff; }
+.poi-popup span.poi-address { color: #9db4ca; }
+.poi-popup span.poi-hours { color: #71e1ba; }
+.nearby-places-list {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nearby-places-list:empty { display: none; }
+.nearby-place-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 8px;
+  padding: 9px 10px;
+  border: 1px solid #253e59;
+  border-left: 3px solid var(--poi-color, #16aeff);
+  border-radius: 9px;
+  background: #0b1b2f;
+  color: #eaf3fb;
+  text-align: left;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.nearby-place-row strong {
+  overflow-wrap: anywhere;
+  font-size: 10px;
+  white-space: normal;
+}
+.nearby-place-row span {
+  color: var(--poi-color, #70d2ff);
+  font-size: 9px;
   font-weight: 700;
 }
-.status-wifi-button ion-icon { font-size: 13px; }
-ion-content.offline-screen { --background: var(--bg); --color: var(--white); }
+.nearby-place-row small {
+  overflow: hidden;
+  color: #9db4ca;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nearby-place-row .place-distance,
+.nearby-place-row .place-address,
+.nearby-place-row .place-hours { grid-column: 1 / -1; }
+.nearby-place-row .place-distance { color: #70d2ff; }
+.nearby-place-row .place-hours { color: #71e1ba; }
+#tracking-clock { color: #71e1ba; font-size: 11px; font-variant-numeric: tabular-nums; }
+.compass-card { text-align: center; }
+.compass-card > .offline-section-title { text-align: left; }
+.compass-face {
+  width: 102px;
+  height: 102px;
+  position: relative;
+  margin: 13px auto 8px;
+  border: 1px solid #31506e;
+  border-radius: 50%;
+  background: radial-gradient(circle, #142d4a 0, #101f35 68%, #0a1628 100%);
+  box-shadow: inset 0 0 0 7px #ffffff08, 0 0 24px #087bff1a;
+}
+.compass-north {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #70d2ff;
+  font-size: 9px;
+  font-weight: 800;
+}
+.compass-needle {
+  position: absolute;
+  top: 25px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 51px;
+  transform-origin: center 26px;
+  transition: transform .25s ease-out;
+}
+.compass-needle::before, .compass-needle::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+}
+.compass-needle::before {
+  top: 0;
+  border-bottom: 24px solid #ff6b73;
+}
+.compass-needle::after {
+  top: 24px;
+  border-top: 24px solid #16aeff;
+}
+.compass-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #d5f7ff;
+  border-radius: 50%;
+  background: #087bff;
+}
+.compass-reading { display: block; color: #f5f8ff; font-size: 12px; }
+.compass-caption { margin: 4px 0 0; color: var(--muted); font-size: 8px; }
+.orientation-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
+.map-card .offline-section-heading > span { max-width: 45%; text-align: right; }
+.location-screen .map-card,
+.location-screen .location-card,
+.location-screen .sensors-card { min-width: 0; }
+.location-screen .location-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.location-screen .location-action { min-width: 0; padding: 6px; white-space: normal; }
+.location-screen .location-card .tracking-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.axis-meter {
+  position: relative;
+  height: 3px;
+  display: block;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #223b55;
+}
+.axis-meter::after {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: 50%;
+  width: 1px;
+  background: #d7e8f477;
+  content: "";
+}
+.axis-meter i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: #24d6c1;
+  box-shadow: 0 0 7px currentColor;
+  transition: left .08s linear, width .08s linear;
+}
+#accel-meter-x { background: #ff6572; }
+#accel-meter-y { background: #16c6dc; }
+#accel-meter-z { background: #ffb532; }
+.shake-test-button {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 9px;
+  padding: 0 12px;
+  border: 1px solid #ff6b73;
+  border-radius: 999px;
+  background: #c83745;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+}
+.phone-frame.is-shaking { animation: phone-frame-shake .5s ease-in-out; }
+@keyframes phone-frame-shake {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  15%, 55%, 95% { translate: -5px 0; rotate: -.6deg; }
+  35%, 75% { translate: 5px 0; rotate: .6deg; }
+}
+.map-card .offline-description { margin: 8px 0 0; }
+.shake-notification {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 10px;
+  min-height: 42px;
+  border: 1px solid #ffb74d;
+  border-radius: 10px;
+  background: #5a3b0e;
+  color: #ffe1a3;
+  font-size: 12px;
+  font-weight: 700;
+}
+.shake-notification[hidden] { display: none; }
 .offline-screen .screen-header { margin-bottom: 5px; }
 .offline-screen .screen-header h2 { font-size: 14px; }
 .offline-description {
@@ -830,11 +1474,34 @@ ion-content.offline-screen { --background: var(--bg); --color: var(--white); }
   font-size: 10px;
   font-weight: 700;
 }
-.connection-toggle ion-icon { color: var(--blue-light); font-size: 15px; }
+.connection-toggle .connection-icon { width: 15px; height: 15px; flex: 0 0 auto; color: var(--blue-light); }
+.connection-icon.wifi-icon, .connection-icon.bluetooth-icon, .connection-icon.wifi-direct-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+.connection-icon.wifi-icon .wifi-dot { fill: currentColor; stroke: none; }
+.connection-icon.airplane-icon { fill: currentColor; }
 .connection-toggle[aria-pressed="true"] { border-color: #ff829188; background: #3b202b; color: #ffd2d8; }
-.connection-toggle[aria-pressed="true"] ion-icon { color: #ff9aa7; }
+.connection-toggle[aria-pressed="true"] .connection-icon { color: #ff9aa7; }
+.connection-toggle[data-connectivity-open="bluetooth"][aria-pressed="true"] {
+  border-color: #f0c84b99;
+  background: #3a300d;
+  color: #fff0a8;
+  box-shadow: 0 0 14px #f0c84b30, inset 0 0 12px #f0c84b1c;
+}
+.connection-toggle[data-connectivity-open="bluetooth"][aria-pressed="true"] .connection-icon { color: #ffd84d; }
+.connection-toggle[data-connectivity-open="wifi-direct"][aria-pressed="true"] {
+  border-color: #63dff099;
+  background: #0b3442;
+  color: #d3faff;
+  box-shadow: 0 0 14px #63dff033, inset 0 0 12px #63dff01c;
+}
+.connection-toggle[data-connectivity-open="wifi-direct"][aria-pressed="true"] .connection-icon { color: #7beaff; }
 .wifi-toggle[aria-pressed="true"] { border-color: #67ddb288; background: #15362f; color: #b6f5dc; }
-.wifi-toggle[aria-pressed="true"] ion-icon { color: var(--green); }
+.wifi-toggle[aria-pressed="true"] .connection-icon { color: var(--green); }
 .network-state { display: flex; align-items: center; gap: 9px; margin-top: 15px; font-size: 19px; }
 .network-state-dot { width: 10px; height: 10px; border-radius: 50%; background: #e7b65b; }
 .network-state.is-online .network-state-dot { background: var(--green); box-shadow: 0 0 10px #71e1ba88; }
@@ -852,7 +1519,7 @@ ion-content.offline-screen { --background: var(--bg); --color: var(--white); }
 }
 .connectivity-detail-row strong { color: var(--white); text-align: right; }
 .wifi-check-row > span { display: inline-flex; align-items: center; gap: 6px; }
-.wifi-check-row ion-icon { color: var(--blue-light); font-size: 16px; }
+.wifi-check-row .connection-icon { width: 16px; height: 16px; color: var(--blue-light); }
 .wifi-check-button {
   padding: 5px 9px;
   border: 1px solid #78acff66;
@@ -865,6 +1532,213 @@ ion-content.offline-screen { --background: var(--bg); --color: var(--white); }
 .wifi-check-button:disabled { opacity: .6; }
 .computer-wifi-status, .sync-feedback { margin: 4px 0 8px; color: var(--blue-light); font-size: 10px; line-height: 1.45; }
 .sync-feedback { margin: 9px 0 0; }
+.native-connectivity-card { padding: 14px; }
+.native-connectivity-controls { grid-template-columns: 1fr 1fr; }
+.native-connectivity-controls .connection-toggle:last-child { grid-column: 1 / -1; }
+.connectivity-source-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.connectivity-source-switch .connection-toggle { min-height: 34px; font-size: 9px; }
+.connectivity-source-switch .connection-toggle[aria-pressed="true"] { border-color: #78acff88; background: #183259; color: var(--blue-light); }
+.native-connectivity-panel {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+}
+.native-connectivity-panel[hidden] { display: none; }
+.native-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.native-panel-heading h3 { margin: 0; color: var(--white); font-size: 12px; }
+.native-connectivity-status { display: flex; align-items: center; gap: 7px; margin: 8px 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+.native-connectivity-status.is-loading::before {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  border: 2px solid #78acff55;
+  border-top-color: var(--blue-light);
+  border-radius: 50%;
+  content: "";
+  animation: offline-sync-spin .75s linear infinite;
+}
+.native-connectivity-list { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.native-connectivity-list:empty { display: none; }
+.native-connectivity-list li { margin: 0; }
+.native-connectivity-list button {
+  display: grid;
+  width: 100%;
+  min-height: 58px;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #174579;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #102641, #09182c);
+  color: var(--white);
+  text-align: left;
+  box-shadow: inset 0 0 12px #0575e610;
+}
+.native-connectivity-list button:hover,
+.native-connectivity-list button[aria-pressed="true"] { border-color: var(--blue-light); }
+.connectivity-device-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 10px;
+  background: #0b4058;
+  color: #43d5f3;
+  font-size: 17px;
+}
+.native-device-info { display: grid; min-width: 0; gap: 3px; }
+.native-device-name {
+  overflow: hidden;
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.native-device-detail {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.35;
+}
+.native-device-action {
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: linear-gradient(115deg, #087bff, #0ba8ff);
+  color: var(--white);
+  font-size: 9px;
+  font-weight: 750;
+  text-align: center;
+  white-space: nowrap;
+}
+.native-disconnect { width: 100%; margin-top: 9px; }
+.native-disconnect[hidden] { display: none !important; }
+.transfer-panel {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #174579;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #0d213a, #07162a);
+  box-shadow: inset 0 0 15px #0575e612, 0 0 12px #0575e610;
+}
+.transfer-panel[hidden] { display: none !important; }
+.transfer-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--white);
+  font-size: 14px;
+}
+.transfer-panel h3 ion-icon { color: #43d5f3; font-size: 17px; filter: drop-shadow(0 0 5px #43d5f355); }
+.transfer-panel > .offline-description { margin: 8px 0 11px; }
+.bluetooth-transfer-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.bluetooth-transfer-form > label:not(.transfer-check-label) { color: var(--muted); font-size: 11px; font-weight: 600; }
+.bluetooth-transfer-form select,
+.bluetooth-transfer-form input[type="file"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #1b5794;
+  border-radius: 10px;
+  background: #06152a;
+  color: var(--white);
+  color-scheme: dark;
+  font-size: 11px;
+}
+.bluetooth-transfer-form select {
+  appearance: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bluetooth-transfer-form select:focus,
+.bluetooth-transfer-form input[type="file"]:focus {
+  outline: 2px solid #16aeff66;
+  outline-offset: 1px;
+  border-color: var(--blue-light);
+}
+.bluetooth-transfer-form input[type="file"] {
+  padding: 5px;
+  line-height: 1.4;
+}
+.bluetooth-transfer-form input[type="file"]::file-selector-button {
+  margin-right: 8px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(115deg, #087bff, #0ba8ff);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bluetooth-transfer-form .save-offline-btn {
+  min-height: 44px;
+  margin-top: 2px;
+  border-radius: 11px;
+  background: linear-gradient(115deg, #006bff, #0ba8ff);
+  box-shadow: 0 0 16px #0788ff35, inset 0 1px #ffffff38;
+  font-size: 12px;
+}
+.transfer-check-label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; }
+.transfer-check-label input { accent-color: var(--blue-light); }
+.nfc-status-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nfc-state-pill {
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: #3a3020;
+  color: #efc779;
+  font-size: 9px;
+  font-weight: 700;
+}
+.nfc-status-panel .offline-description { margin: 8px 0 0; font-size: 11px; }
+.transfer-history-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.transfer-history-count {
+  display: grid;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  place-items: center;
+  border-radius: 12px;
+  background: #263d75;
+  color: #b7c8ff;
+  font-size: 10px;
+  font-weight: 700;
+}
+.transfer-history-list { display: grid; gap: 6px; margin: 9px 0 0; padding: 0; list-style: none; }
+.transfer-history-list:empty { display: none; }
+.transfer-history-list li {
+  display: grid;
+  gap: 3px;
+  padding: 8px 9px;
+  border: 1px solid #193e68;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #0b1c31, #081426);
+  font-size: 10px;
+}
+.transfer-history-list strong { color: var(--white); font-weight: 650; }
+.transfer-history-list span { color: var(--muted); line-height: 1.4; }
+.transfer-history-list .transfer-history-state { color: #efc779; }
+.wifi-network-form { display: grid; gap: 7px; margin-top: 10px; }
+.wifi-network-form[hidden] { display: none; }
+.wifi-network-form label { color: var(--muted); font-size: 10px; }
+.wifi-password-wrap { position: relative; }
+.wifi-password-wrap input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 44px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: 0;
+  background: #0b1422;
+  color: var(--white);
+  font-size: 12px;
+}
+.wifi-password-wrap input:focus { border-color: var(--blue-light); }
+.wifi-password-wrap .password-toggle { top: 5px; right: 6px; }
 .sync-feedback.is-syncing { display: inline-flex; align-items: center; gap: 6px; }
 .sync-feedback.is-syncing::before {
   width: 10px;

@@ -1,3 +1,6 @@
+using System.ComponentModel;
+using System.Diagnostics;
+using System.IO.Compression;
 using System.Text.Json;
 using System.Net;
 using System.Net.NetworkInformation;
@@ -13,6 +16,7 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
 var app = builder.Build();
 app.UseCors();
 
+var windowsRadioService = new WindowsRadioService();
 var store = new SyncedRecordStore(
     Path.Combine(app.Environment.ContentRootPath, "data", "synced-records.json"));
 await store.InitializeAsync();
@@ -43,6 +47,220 @@ app.MapGet("/api/network", (HttpContext context) =>
         interfaceName = wifiInterface?.Name,
         serverIp = wifiInterface?.Address.ToString(),
         sameWifiNetwork
+    });
+});
+app.MapGet("/api/host/wifi/networks", async (HttpContext context, CancellationToken cancellationToken) =>
+{
+    if (!IsLocalOrSameWifiNetwork(context)) return Results.StatusCode(StatusCodes.Status403Forbidden);
+    try
+    {
+        return Results.Ok(await windowsRadioService.ScanWifiAsync(cancellationToken));
+    }
+    catch (WindowsRadioException error)
+    {
+        app.Logger.LogWarning("Windows Wi-Fi scan failed: {Code}", error.Code);
+        return Results.Json(
+            new { error = error.Message, code = error.Code },
+            statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+});
+app.MapPost("/api/host/wifi/connect", async (
+    WindowsWifiConnectRequest request,
+    HttpContext context,
+    CancellationToken cancellationToken) =>
+{
+    if (!IsLoopbackRequest(context) || !IsLocalCarNestOrigin(context))
+        return Results.StatusCode(StatusCodes.Status403Forbidden);
+    try
+    {
+        var connected = await windowsRadioService.ConnectWifiAsync(request, cancellationToken);
+        return connected
+            ? Results.Ok(new { connected = true })
+            : Results.Conflict(new { connected = false, error = "Windows no confirmó la conexión a la red." });
+    }
+    catch (WindowsRadioException error)
+    {
+        app.Logger.LogWarning("Windows Wi-Fi connection failed: {Code}", error.Code);
+        return Results.BadRequest(new { connected = false, error = error.Message, code = error.Code });
+    }
+});
+app.MapGet("/api/host/bluetooth/devices", async (HttpContext context, CancellationToken cancellationToken) =>
+{
+    if (!IsLocalOrSameWifiNetwork(context)) return Results.StatusCode(StatusCodes.Status403Forbidden);
+    try
+    {
+        var result = await Task.Run(
+            () => windowsRadioService.ScanBluetooth(issueInquiry: true),
+            cancellationToken);
+        return Results.Ok(result);
+    }
+    catch (WindowsRadioException error)
+    {
+        app.Logger.LogWarning("Windows Bluetooth scan failed: {Code}", error.Code);
+        return Results.Json(
+            new { error = error.Message, code = error.Code },
+            statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+});
+app.MapGet("/api/host/bluetooth/devices/{address}", (string address, HttpContext context) =>
+{
+    if (!IsLocalOrSameWifiNetwork(context)) return Results.StatusCode(StatusCodes.Status403Forbidden);
+    try
+    {
+        var device = windowsRadioService.GetBluetoothDevice(address);
+        return Results.Ok(new { found = device is not null, device });
+    }
+    catch (WindowsRadioException error)
+    {
+        return Results.BadRequest(new { error = error.Message, code = error.Code });
+    }
+});
+app.MapPost("/api/host/bluetooth/connect", (BluetoothConnectRequest request, HttpContext context) =>
+{
+    if (!IsLocalOrSameWifiNetwork(context)) return Results.StatusCode(StatusCodes.Status403Forbidden);
+    try
+    {
+        windowsRadioService.OpenBluetoothSettings(request.Address);
+        return Results.Ok(new
+        {
+            settingsOpened = true,
+            message = "Confirma la conexión del dispositivo en los ajustes Bluetooth de Windows."
+        });
+    }
+    catch (WindowsRadioException error)
+    {
+        return Results.BadRequest(new { settingsOpened = false, error = error.Message, code = error.Code });
+    }
+});
+app.MapPost("/api/host/bluetooth/disconnect", (BluetoothConnectRequest request, HttpContext context) =>
+{
+    if (!IsLocalOrSameWifiNetwork(context)) return Results.StatusCode(StatusCodes.Status403Forbidden);
+    try
+    {
+        windowsRadioService.OpenBluetoothSettings(request.Address);
+        return Results.Ok(new
+        {
+            settingsOpened = true,
+            message = "Confirma la desconexión del dispositivo en los ajustes Bluetooth de Windows."
+        });
+    }
+    catch (WindowsRadioException error)
+    {
+        return Results.BadRequest(new { settingsOpened = false, error = error.Message, code = error.Code });
+    }
+});
+app.MapPost("/api/host/bluetooth/transfer", async (HttpContext context, CancellationToken cancellationToken) =>
+{
+    if (!IsLoopbackRequest(context) || !IsLocalCarNestOrigin(context))
+        return Results.StatusCode(StatusCodes.Status403Forbidden);
+
+    var form = await context.Request.ReadFormAsync(cancellationToken);
+    var address = form["deviceAddress"].ToString();
+    if (string.IsNullOrWhiteSpace(address))
+        return Results.BadRequest(new { error = "Selecciona un dispositivo Bluetooth emparejado.", code = "DEVICE_REQUIRED" });
+
+    WindowsBluetoothDevice? device;
+    try
+    {
+        device = windowsRadioService.GetBluetoothDevice(address);
+    }
+    catch (WindowsRadioException error)
+    {
+        return Results.BadRequest(new { error = error.Message, code = error.Code });
+    }
+    if (device is null || (!device.Remembered && !device.Connected))
+        return Results.Conflict(new { error = "El dispositivo no aparece emparejado en Windows.", code = "BLUETOOTH_DEVICE_NOT_PAIRED" });
+
+    var records = form["records"].FirstOrDefault();
+    if (string.IsNullOrWhiteSpace(records) && form.Files.Count == 0)
+        return Results.BadRequest(new { error = "Agrega datos de CarNest o selecciona archivos.", code = "TRANSFER_CONTENT_REQUIRED" });
+    if (records is not null)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(records);
+            if (document.RootElement.ValueKind != JsonValueKind.Array)
+                return Results.BadRequest(new { error = "Los datos de CarNest no tienen un formato válido.", code = "INVALID_TRANSFER_RECORDS" });
+        }
+        catch (JsonException)
+        {
+            return Results.BadRequest(new { error = "Los datos de CarNest no tienen un formato válido.", code = "INVALID_TRANSFER_RECORDS" });
+        }
+    }
+
+    var userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+    if (string.IsNullOrWhiteSpace(userProfile))
+        return Results.Problem("No se pudo determinar la carpeta de usuario de Windows.", statusCode: StatusCodes.Status500InternalServerError);
+
+    var transferFolder = Path.Combine(userProfile, "Downloads", "CarNest-Transfers");
+    Directory.CreateDirectory(transferFolder);
+    var packageName = $"CarNest-{DateTimeOffset.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}.zip";
+    var packagePath = Path.Combine(transferFolder, packageName);
+    var entryNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+    using (var archive = ZipFile.Open(packagePath, ZipArchiveMode.Create))
+    {
+        if (records is not null)
+        {
+            var recordEntry = archive.CreateEntry("registros-carnest.json", CompressionLevel.Fastest);
+            await using var entryStream = recordEntry.Open();
+            await using var writer = new StreamWriter(entryStream, new System.Text.UTF8Encoding(false));
+            await writer.WriteAsync(records.AsMemory(), cancellationToken);
+        }
+
+        foreach (var file in form.Files)
+        {
+            var fileName = Path.GetFileName(file.FileName);
+            if (string.IsNullOrWhiteSpace(fileName)) fileName = "archivo.bin";
+            foreach (var invalidCharacter in Path.GetInvalidFileNameChars())
+                fileName = fileName.Replace(invalidCharacter, '_');
+
+            var baseName = Path.GetFileNameWithoutExtension(fileName);
+            var extension = Path.GetExtension(fileName);
+            var uniqueName = fileName;
+            var suffix = 2;
+            while (!entryNames.Add(uniqueName))
+                uniqueName = $"{baseName} ({suffix++}){extension}";
+
+            var entry = archive.CreateEntry($"archivos/{uniqueName}", CompressionLevel.Fastest);
+            await using var entryStream = entry.Open();
+            await using var fileStream = file.OpenReadStream();
+            await fileStream.CopyToAsync(entryStream, cancellationToken);
+        }
+    }
+
+    try
+    {
+        var assistant = Process.Start(new ProcessStartInfo
+        {
+            FileName = Path.Combine(Environment.SystemDirectory, "fsquirt.exe"),
+            Arguments = "-send",
+            UseShellExecute = true
+        });
+        if (assistant is null)
+            throw new InvalidOperationException("Windows no inició el asistente de transferencia Bluetooth.");
+    }
+    catch (Win32Exception error)
+    {
+        app.Logger.LogWarning("Windows Bluetooth transfer assistant failed: {Message}", error.Message);
+        return Results.Json(
+            new { error = "El paquete se creó, pero no se pudo abrir el asistente Bluetooth de Windows.", code = "BLUETOOTH_TRANSFER_ASSISTANT_FAILED", packageName },
+            statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+    catch (InvalidOperationException error)
+    {
+        app.Logger.LogWarning("Windows Bluetooth transfer assistant failed: {Message}", error.Message);
+        return Results.Json(
+            new { error = "El paquete se creó, pero no se pudo abrir el asistente Bluetooth de Windows.", code = "BLUETOOTH_TRANSFER_ASSISTANT_FAILED", packageName },
+            statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+
+    return Results.Ok(new
+    {
+        assistantOpened = true,
+        packageName,
+        deviceName = device.Name,
+        message = "Completa la selección del archivo y del dispositivo en el asistente de Windows."
     });
 });
 app.MapGet("/api/records", async () =>
@@ -94,6 +312,40 @@ static bool IsInSameSubnet(IPAddress? clientAddress, IPAddress wifiAddress, IPAd
     return true;
 }
 
+static bool IsLocalOrSameWifiNetwork(HttpContext context)
+{
+    var clientAddress = context.Connection.RemoteIpAddress;
+    if (clientAddress is not null && IPAddress.IsLoopback(clientAddress)) return true;
+
+    var wifiInterface = NetworkInterface.GetAllNetworkInterfaces()
+        .Where(adapter =>
+            adapter.NetworkInterfaceType == NetworkInterfaceType.Wireless80211 &&
+            adapter.OperationalStatus == OperationalStatus.Up)
+        .SelectMany(adapter => adapter.GetIPProperties().UnicastAddresses
+            .Where(address => address.Address.AddressFamily == AddressFamily.InterNetwork)
+            .Select(address => new WifiInterfaceInfo(adapter.Name, address.Address, address.IPv4Mask)))
+        .FirstOrDefault();
+
+    return wifiInterface is not null &&
+           IsInSameSubnet(clientAddress, wifiInterface.Address, wifiInterface.Mask);
+}
+
+static bool IsLoopbackRequest(HttpContext context)
+{
+    var clientAddress = context.Connection.RemoteIpAddress;
+    if (clientAddress?.IsIPv4MappedToIPv6 == true) clientAddress = clientAddress.MapToIPv4();
+    return clientAddress is not null && IPAddress.IsLoopback(clientAddress);
+}
+
+static bool IsLocalCarNestOrigin(HttpContext context)
+{
+    var origin = context.Request.Headers.Origin.ToString();
+    return Uri.TryCreate(origin, UriKind.Absolute, out var uri) &&
+           uri.Scheme == Uri.UriSchemeHttp &&
+           (uri.Host is "localhost" or "127.0.0.1" or "::1") &&
+           uri.Port is 5173 or 4173;
+}
+
 static bool IsAllowedOrigin(string origin)
 {
     if (origin is "null" or "capacitor://localhost" or "ionic://localhost") return true;
@@ -112,6 +364,8 @@ static bool IsAllowedOrigin(string origin)
 internal sealed record WifiInterfaceInfo(string Name, IPAddress Address, IPAddress Mask);
 
 internal sealed record SyncRequest(string? Id, string? Content, DateTimeOffset? CreatedAt);
+
+internal sealed record BluetoothConnectRequest(string Address);
 
 internal sealed record SyncedRecord(
     string Id,

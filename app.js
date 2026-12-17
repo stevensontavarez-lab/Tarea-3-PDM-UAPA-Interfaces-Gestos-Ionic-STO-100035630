@@ -32,58 +32,62 @@ const wifiToggleButton = document.getElementById('wifi-toggle-button');
 const syncingRecordIds = new Set();
 let carouselIndex = 0;
 let carouselPointerStart = null;
+let bluetoothStatusConnected = false;
+let bluetoothRadioEnabled = false;
+let wifiDirectStatusConnected = false;
+let wifiNetworkStatusConnected = false;
 const vehicles = {
   m4: {
-    name: 'BMW M4 Competition',
-    detailName: 'BMW M4',
-    subtitle: 'Competition Coupé · Azul metalizado',
-    year: '2024',
-    mileage: '12.500 km',
-    fuel: 'Automático',
-    horsepower: '510 HP',
-    price: 'US$72.500',
-    priceAmount: 72500,
-    image: 'assets/carnest-car.svg',
-    description: 'Motor 3.0 biturbo, tracción integral y caja automática. Historial de servicio verificado.'
+    name: 'BMW M4 Competition xDrive',
+    detailName: 'BMW M4 Competition xDrive',
+    subtitle: 'Competition xDrive · Coupé deportivo',
+    year: '2022',
+    mileage: 'N/D',
+    fuel: 'Gasolina',
+    horsepower: 'N/D',
+    price: 'US$99.500',
+    priceAmount: 99500,
+    image: 'assets/car-bmw-m4.jpg',
+    description: 'Coupé con motor 3.0L de seis cilindros biturbo y transmisión automática de 8 velocidades. El anuncio local indica modificaciones, pero no especifica la potencia resultante ni el kilometraje.'
   },
   x5: {
-    name: 'Volvo XC60 Recharge',
+    name: 'Volvo XC60 B5 Momentum',
     detailName: 'Volvo XC60',
-    subtitle: 'Recharge híbrido · Azul metalizado',
+    subtitle: 'B5 mild hybrid · SUV premium',
     year: '2023',
-    mileage: '18.200 km',
-    fuel: 'Híbrido',
-    horsepower: '455 HP',
-    price: 'US$54.900',
-    priceAmount: 54900,
-    image: 'assets/carnest-suv.svg',
-    description: 'SUV híbrido enchufable con interior premium, asistencia avanzada y autonomía eléctrica para el día a día.'
+    mileage: 'N/D',
+    fuel: 'Híbrido ligero',
+    horsepower: '247 HP',
+    price: 'US$28.900',
+    priceAmount: 28900,
+    image: 'assets/car-volvo-xc60.jpg',
+    description: 'XC60 B5 con motor 2.0L turbo mild-hybrid de 48 V, 247 HP y transmisión automática de 8 velocidades. Precio de referencia de un anuncio dominicano; kilometraje no informado.'
   },
   911: {
-    name: 'Porsche 911 Carrera',
+    name: 'Porsche 911 Carrera S',
     detailName: 'Porsche 911',
-    subtitle: 'Carrera Coupé · Rojo metalizado',
+    subtitle: 'Carrera S · Coupé deportivo',
     year: '2022',
-    mileage: '9.800 km',
-    fuel: 'Automático',
-    horsepower: '379 HP',
-    price: 'US$98.000',
-    priceAmount: 98000,
-    image: 'assets/carnest-sport.svg',
-    description: 'Deportivo icónico con motor bóxer, historial verificado y respuesta precisa en cada recorrido.'
+    mileage: 'N/D',
+    fuel: 'Gasolina',
+    horsepower: '443 HP',
+    price: 'US$230.000',
+    priceAmount: 230000,
+    image: 'assets/car-porsche-911.jpg',
+    description: '911 Carrera S con motor bóxer turbo de seis cilindros. Precio de referencia de un anuncio dominicano que figura como vendido; kilometraje no informado.'
   },
   audi: {
-    name: 'Audi Q5 S line',
+    name: 'Audi Q5 Sportback S line',
     detailName: 'Audi Q5',
-    subtitle: 'S line quattro · Gris metalizado',
+    subtitle: 'Sportback S line · SUV premium',
     year: '2024',
-    mileage: '8.400 km',
-    fuel: 'Híbrido',
-    horsepower: '261 HP',
-    price: 'US$48.900',
-    priceAmount: 48900,
-    image: 'assets/carnest-crossover.svg',
-    description: 'SUV premium con tracción quattro, tecnología híbrida y un interior cómodo para cada viaje.'
+    mileage: 'N/D',
+    fuel: 'Gasolina',
+    horsepower: 'N/D',
+    price: 'US$63.900',
+    priceAmount: 63900,
+    image: 'assets/car-audi-q5.jpg',
+    description: 'Q5 Sportback S line 2024 con motor 2.0L turbo y transmisión automática. Precio de referencia publicado en República Dominicana; kilometraje no informado.'
   }
 };
 let selectedVehicle = vehicles.m4;
@@ -95,10 +99,10 @@ let orders = [];
 let nextOrderNumber = 1;
 let activeOrderId = null;
 const favoriteNames = new Map([
-  ['m4', 'BMW M4 Competition'],
-  ['x5', 'Volvo XC60 Recharge'],
-  ['911', 'Porsche 911 Carrera'],
-  ['audi', 'Audi Q5 S line']
+  ['m4', 'BMW M4 Competition xDrive'],
+  ['x5', 'Volvo XC60 B5 Momentum'],
+  ['911', 'Porsche 911 Carrera S'],
+  ['audi', 'Audi Q5 Sportback S line']
 ]);
 const favoriteNotes = new Map();
 const pendingRemovals = new WeakSet();
@@ -149,6 +153,7 @@ function goTo(id, notificationMessage = null) {
 
   const previousScreen = screens.find(item => item.classList.contains('active'));
   screens.forEach(item => item.classList.toggle('active', item === screen));
+  document.dispatchEvent(new CustomEvent('carnest:screenchange', { detail: id }));
   const menuScreen = id === 'new-order'
     ? (cartPurchaseVehicleId ? 'cart' : 'orders')
     : id === 'order-confirmation' ? 'orders' : id;
@@ -160,7 +165,16 @@ function goTo(id, notificationMessage = null) {
   });
 
   if (screen.tagName.toLowerCase() === 'ion-content') {
-    screen.scrollToTop(0);
+    requestAnimationFrame(() => {
+      screen.componentOnReady()
+        .then(() => screen.getScrollElement())
+        .then(scrollElement => {
+          if (scrollElement) scrollElement.scrollTop = 0;
+        })
+        .catch(error => {
+          console.error(`No se pudo restablecer el desplazamiento de la pantalla "${id}".`, error);
+        });
+    });
   } else {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -172,7 +186,8 @@ function goTo(id, notificationMessage = null) {
     favorites: 'Estás accediendo a favoritos',
     profile: 'Estás accediendo a Mi cuenta',
     cart: 'Estás accediendo a tu carrito',
-    offline: 'Detector de conexión y modo offline'
+    offline: 'Detector de conexión y modo offline',
+    location: 'Ubicación y Sensores'
   };
   if (previousScreen !== screen && (notificationMessage || entryMessages[id])) {
     showToast(notificationMessage || entryMessages[id]);
@@ -180,14 +195,6 @@ function goTo(id, notificationMessage = null) {
 }
 
 document.addEventListener('click', event => {
-  const wifiButton = event.target.closest('.status-wifi-button');
-  if (wifiButton) {
-    event.preventDefault();
-    goTo('offline');
-    toggleWifiMode();
-    return;
-  }
-
   const purchaseButton = event.target.closest('[data-order-vehicle], [data-new-order]');
   if (purchaseButton) {
     startOrder(purchaseButton.dataset.orderVehicle || purchaseButton.dataset.newOrder);
@@ -242,11 +249,19 @@ function startOrder(vehicleId, fromCart = false) {
 function updateVehicleDetails() {
   zoomLevel = 1;
   zoomImage.style.transform = 'scale(1)';
+  if (window.carnestLocationSensors) {
+    const coordinates = selectedVehicle.coordinates;
+    window.carnestLocationSensors.setVehicleCoordinates(
+      coordinates?.latitude,
+      coordinates?.longitude,
+      selectedVehicle.name
+    );
+  }
   document.getElementById('detail-title').textContent = selectedVehicle.detailName;
   document.querySelector('.detail-subtitle').textContent = selectedVehicle.subtitle;
   document.querySelector('.detail-photo').setAttribute('aria-label', `Imagen ampliable del ${selectedVehicle.detailName}`);
   zoomImage.src = selectedVehicle.image;
-  zoomImage.alt = `Imagen del ${selectedVehicle.detailName}, pellizca para ampliar`;
+  zoomImage.alt = `Imagen de referencia del ${selectedVehicle.detailName}, pellizca para ampliar`;
   document.querySelectorAll('.spec-grid strong').forEach((value, index) => {
     value.textContent = [selectedVehicle.year, selectedVehicle.mileage, selectedVehicle.horsepower][index];
   });
@@ -258,7 +273,7 @@ function updateVehicleDetails() {
   document.querySelector('.mini-photo').style.backgroundImage = `url("${selectedVehicle.image}")`;
   document.querySelector('.mini-photo').setAttribute('aria-label', `Imagen del ${selectedVehicle.name}`);
   document.querySelector('.order-vehicle-card > img').src = selectedVehicle.image;
-  document.querySelector('.order-vehicle-card > img').alt = `Imagen del ${selectedVehicle.name}`;
+  document.querySelector('.order-vehicle-card > img').alt = `Imagen de referencia del ${selectedVehicle.name}`;
   const reservationPrice = document.querySelector('.breakdown > div > strong');
   if (reservationPrice) reservationPrice.textContent = selectedVehicle.price;
 }
@@ -936,18 +951,92 @@ function renderNetworkStatus(status) {
     const networkLabel = document.createElement('span');
     networkLabel.className = 'status-network-label';
     networkLabel.textContent = '5G · ▰';
-    const wifiButton = document.createElement('button');
-    wifiButton.type = 'button';
-    wifiButton.className = 'status-wifi-button';
-    wifiButton.dataset.go = 'offline';
-    wifiButton.setAttribute('aria-label', wifiEnabled ? 'Desactivar Wi-Fi de demostración' : 'Activar Wi-Fi de demostración');
+    const wifiIndicator = document.createElement('span');
+    wifiIndicator.className = 'status-wifi-indicator';
+    wifiIndicator.setAttribute('role', 'img');
+    wifiIndicator.setAttribute('aria-label', wifiNetworkStatusConnected ? 'Wi-Fi conectado' : 'Indicador de Wi-Fi');
     const icon = document.createElement('ion-icon');
-    icon.name = airplaneModeEnabled ? 'airplane-outline' : 'wifi-outline';
+    icon.className = 'connection-icon';
+    icon.name = 'wifi-outline';
     icon.setAttribute('aria-hidden', 'true');
-    wifiButton.append(icon);
-    statusSlot.replaceChildren(networkLabel, wifiButton);
+    wifiIndicator.append(icon);
+    statusSlot.replaceChildren(networkLabel, wifiIndicator);
+    if (bluetoothStatusConnected || bluetoothRadioEnabled) statusSlot.append(createBluetoothStatusIndicator());
+    if (wifiDirectStatusConnected) statusSlot.append(createWifiDirectStatusIndicator());
   });
 }
+
+window.carnestSetBluetoothStatus = connected => {
+  bluetoothStatusConnected = connected === true;
+  if (bluetoothStatusConnected) bluetoothRadioEnabled = true;
+  document.querySelectorAll('.status > span:nth-child(2)').forEach(statusSlot => {
+    statusSlot.querySelector('.status-bluetooth-indicator')?.remove();
+    if (bluetoothStatusConnected || bluetoothRadioEnabled) statusSlot.append(createBluetoothStatusIndicator());
+  });
+};
+
+window.carnestSetBluetoothEnabled = enabled => {
+  bluetoothRadioEnabled = enabled === true;
+  if (!bluetoothRadioEnabled) bluetoothStatusConnected = false;
+  document.querySelectorAll('.status > span:nth-child(2)').forEach(statusSlot => {
+    statusSlot.querySelector('.status-bluetooth-indicator')?.remove();
+    if (bluetoothStatusConnected || bluetoothRadioEnabled) statusSlot.append(createBluetoothStatusIndicator());
+  });
+};
+
+function createBluetoothStatusIndicator() {
+  const indicator = document.createElement('span');
+  indicator.className = 'status-bluetooth-indicator';
+  indicator.setAttribute('role', 'img');
+  indicator.setAttribute('aria-label', bluetoothStatusConnected ? 'Bluetooth conectado' : 'Bluetooth activado');
+  const icon = document.createElement('ion-icon');
+  icon.className = 'connection-icon bluetooth-icon';
+  icon.name = 'bluetooth-outline';
+  icon.setAttribute('aria-hidden', 'true');
+  indicator.append(icon);
+  return indicator;
+}
+
+window.carnestSetWifiDirectStatus = connected => {
+  wifiDirectStatusConnected = connected === true;
+  document.querySelectorAll('.status > span:nth-child(2)').forEach(statusSlot => {
+    statusSlot.querySelector('.status-wifi-direct-indicator')?.remove();
+    if (wifiDirectStatusConnected) statusSlot.append(createWifiDirectStatusIndicator());
+  });
+};
+
+function createWifiDirectStatusIndicator() {
+  const indicator = document.createElement('span');
+  indicator.className = 'status-wifi-direct-indicator';
+  indicator.setAttribute('role', 'img');
+  indicator.setAttribute('aria-label', 'Wi-Fi Direct conectado');
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.setAttribute('class', 'connection-icon wifi-direct-icon');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('aria-hidden', 'true');
+  const waves = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  waves.setAttribute('d', 'M5 8a11 11 0 0 1 14 0M8 11a6.5 6.5 0 0 1 8 0');
+  const link = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  link.setAttribute('d', 'M8 18h8');
+  const leftNode = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  leftNode.setAttribute('cx', '5');
+  leftNode.setAttribute('cy', '18');
+  leftNode.setAttribute('r', '2');
+  const rightNode = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  rightNode.setAttribute('cx', '19');
+  rightNode.setAttribute('cy', '18');
+  rightNode.setAttribute('r', '2');
+  icon.append(waves, link, leftNode, rightNode);
+  indicator.append(icon);
+  return indicator;
+}
+
+window.carnestSetWifiNetworkStatus = connected => {
+  wifiNetworkStatusConnected = connected === true;
+  document.querySelectorAll('.status-wifi-indicator').forEach(indicator => {
+    indicator.setAttribute('aria-label', wifiNetworkStatusConnected ? 'Wi-Fi conectado' : 'Indicador de Wi-Fi');
+  });
+};
 
 async function checkComputerWifi() {
   const endpoint = window.CARNEST_WIFI_STATUS_ENDPOINT;
@@ -1208,12 +1297,10 @@ function renderConnectivityControls() {
   airplaneToggleButton.querySelector('span').textContent = airplaneModeEnabled
     ? 'Desactivar modo avión'
     : 'Activar modo avión';
-  airplaneToggleButton.querySelector('ion-icon').name = 'airplane-outline';
   wifiToggleButton.setAttribute('aria-pressed', String(wifiEnabled));
   wifiToggleButton.querySelector('span').textContent = wifiEnabled
     ? 'Desactivar Wi-Fi'
     : 'Activar Wi-Fi';
-  wifiToggleButton.querySelector('ion-icon').name = 'wifi-outline';
 }
 
 function applySimulatedConnectivity() {
